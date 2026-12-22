@@ -49,7 +49,7 @@
   .about-skills{margin-top:160px}
   .skills{max-width:312px}
   .skill{width:56px;height:56px}
-  .about-bottom{left:0;right:0;display:flex;justify-content:center}
+  .about-bottom{left:var(--l)}
 }
 @media (hover:none){
   .skill:hover img{transform:none;box-shadow:none}

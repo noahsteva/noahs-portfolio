@@ -31,7 +31,7 @@ html.page-open body{overflow-x:clip}     /* clip, not hidden: keeps home sliding
   .work-inner{justify-content:flex-start;padding:80px var(--m) var(--xl);gap:var(--xl)}
   .work-cards{grid-template-columns:minmax(0,1fr);gap:var(--m)}
   .wcard .card-title h2{font-size:16px}
-  .work-bottom{position:static;display:flex;justify-content:center}
+  .work-bottom{position:static;margin-left:var(--xs)}
 }
 @media (hover:none){
   .wcard:hover .card-link{transform:none;box-shadow:none}

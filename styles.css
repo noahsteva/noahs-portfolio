@@ -97,8 +97,8 @@ ul{padding:0;list-style:none}
 
 /* Bottom row */
 .bottom{position:absolute;left:var(--2xl);right:var(--2xl);bottom:var(--2xl);display:flex;justify-content:space-between;align-items:flex-end;z-index:4}
-.text-links{display:flex;gap:var(--xs)}
-.text-links a{position:relative;display:flex;justify-content:center;width:78px;height:18px;color:var(--green);font-size:16px;line-height:16px}
+.text-links{display:flex;gap:var(--l)}     /* always flush with the left edge */
+.text-links a{position:relative;display:flex;height:18px;color:var(--green);font-size:16px;line-height:16px}
 .text-links a span{position:relative;display:inline-block}
 .hint{position:absolute;left:50%;bottom:0;translate:-50% 0;display:flex;flex-direction:column;align-items:center;gap:var(--s);font-size:16px;line-height:18px;color:#000;white-space:nowrap}
 /* Scroll hint: a green crayon squiggle that loops down into an arrow, drawing itself on repeat */
@@ -149,8 +149,8 @@ ul{padding:0;list-style:none}
 
 /* ---------- Narrow desktop windows: stack the hint above the links so they never collide ---------- */
 @media (max-width:959px){
-  .bottom{flex-direction:column;align-items:center;gap:var(--xl)}
-  .hint{position:static;translate:none;order:-1}
+  .bottom{flex-direction:column;align-items:flex-start;gap:var(--xl)}
+  .hint{position:static;translate:none;order:-1;align-self:center}
 }
 
 /* ---------- Phone (below 768px) ---------- */
@@ -164,8 +164,7 @@ ul{padding:0;list-style:none}
   /* Header rule: each heading drops to the next size down (H3 36 → H4 24, H5 18 → 16) */
   .intro{width:calc(100vw - 32px);font-size:24px;line-height:1.15}
   .head{top:50%;height:auto;width:min(100vw,58svh);translate:-50% -50%}
-  .bottom{left:var(--l);right:var(--l);bottom:var(--m);flex-direction:column;align-items:center;gap:var(--xl)}
-  .hint{position:static;translate:none;order:-1}
+  .bottom{left:var(--l);right:var(--l);bottom:var(--m)}
   .card-title h2{font-size:16px}
   /* cards stacked as a group centred above the links, overlapping by ~6px */
   .card:nth-child(1){left:calc(20 / 375 * 100vw);top:calc(46svh - 201 / 375 * 100vw)}
@@ -189,9 +188,8 @@ ul{padding:0;list-style:none}
   .intro{top:80px;left:var(--2xl);translate:none;width:44vw;text-align:left;font-size:28px;line-height:1.12}
   .head{top:56px;left:auto;right:6vw;translate:none;width:auto;height:calc(100svh - 64px)}
   .bottom{left:var(--2xl);right:auto;bottom:var(--l);flex-direction:column;align-items:flex-start;gap:var(--m)}
-  .bottom .hint{position:static;translate:none;order:-1;flex-direction:row}
+  .bottom .hint{position:static;translate:none;order:-1;align-self:auto;flex-direction:row}
   .bottom .hint-arrow{width:14px;height:28px}
-  .text-links a{justify-content:flex-start}
   .card:nth-child(1){left:7vw;top:20svh}
   .card:nth-child(2){left:37.5vw;top:26svh}
   .card:nth-child(3){left:68vw;top:20svh}
