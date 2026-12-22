@@ -1,0 +1,78 @@
+/* =========================================================
+   "Leave a mark": visitors write or draw a note, and it lands
+   somewhere around the portrait at the top of About.
+   ========================================================= */
+
+:root{--crayon-mask:url("data:image/png;base64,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")}   /* same crayon stroke as the text links (data URI: masks can't load files over file://) */
+
+/* The squiggle above it: draws itself in, holds, fades, and again */
+.mark-squiggle{display:block;width:180px;height:auto;margin-top:120px;overflow:visible}
+.mark-squiggle path{fill:none;stroke:var(--green);stroke-width:4.5;stroke-linecap:round;stroke-linejoin:round;
+  stroke-dasharray:1;stroke-dashoffset:1;animation:squiggle 4s var(--ease) infinite}
+@keyframes squiggle{0%{stroke-dashoffset:1;opacity:1}40%{stroke-dashoffset:0;opacity:1}75%{stroke-dashoffset:0;opacity:1}90%,100%{stroke-dashoffset:0;opacity:0}}
+
+/* The button: H3, brand green, crayon line showing at rest.
+   On hover the line swipes away to the right; it draws back on leave. */
+.leave-mark{margin-top:var(--s);padding:0;border:0;background:none;cursor:pointer;
+  font:300 36px/1.1 var(--header);color:var(--green)}
+.leave-mark span{position:relative;display:inline-block;isolation:isolate}
+.leave-mark span::after{content:"";position:absolute;left:-4px;right:-4px;bottom:-2px;height:15px;z-index:-1;background:#222;
+  -webkit-mask:var(--crayon-mask) 0 0/100% 100% no-repeat;mask:var(--crayon-mask) 0 0/100% 100% no-repeat;
+  clip-path:inset(0 0 0 0);transition:clip-path 300ms var(--ease)}
+.leave-mark:hover span::after,.leave-mark:focus-visible span::after{clip-path:inset(0 0 0 100%)}
+.leave-mark:focus-visible{outline:none}
+
+/* ---------- The drawing card ---------- */
+.note-card{position:relative;width:340px;height:300px;background:#fff;border-radius:12px;overflow:hidden}
+
+/* ---------- The writing dialog ---------- */
+.note-dialog{position:fixed;inset:0;z-index:60;display:grid;place-items:center}
+.note-dialog[hidden]{display:none}
+.note-dialog .note-card{box-shadow:0 20px 60px rgba(34,34,34,.18)}
+.note-hint{position:absolute;left:20px;right:56px;top:16px;margin:0;font:400 24px/1.15 var(--sub);color:var(--ink);pointer-events:none;text-align:left;
+  transition:opacity 200ms var(--ease)}
+.note-card.has-mark .note-hint{opacity:0}
+.note-pad{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
+.note-close{position:absolute;right:16px;top:16px;width:24px;height:24px;padding:0;border:0;background:none;color:var(--ink);cursor:pointer;
+  display:grid;place-items:center;transition:color 200ms var(--ease);z-index:2}
+.note-close:hover{color:var(--muted)}
+.note-submit{position:absolute;right:20px;bottom:14px;padding:0;border:0;background:none;cursor:pointer;z-index:2;
+  font:400 16px/24px var(--body);color:var(--green)}
+.note-submit:focus,.note-close:focus{outline:none}
+.note-close:focus-visible{color:var(--muted)}
+.note-submit span{position:relative;display:inline-block;isolation:isolate}
+.note-submit span::after{content:"";position:absolute;left:-3px;right:-3px;bottom:-1px;height:9px;z-index:-1;background:#222;
+  -webkit-mask:var(--crayon-mask) 0 0/100% 100% no-repeat;mask:var(--crayon-mask) 0 0/100% 100% no-repeat;
+  opacity:0;clip-path:inset(0 100% 0 0);transition:opacity 200ms var(--ease),clip-path 0s linear 200ms}
+.note-submit:hover span::after,.note-submit:focus-visible span::after{opacity:1;clip-path:inset(0 0 0 0);transition:opacity 0s,clip-path 250ms var(--ease)}
+.note-flag{position:absolute;left:20px;right:96px;bottom:16px;margin:0;font:400 12px/16px var(--body);color:#b3261e;text-align:left;
+  opacity:0;transition:opacity 200ms var(--ease);pointer-events:none;z-index:2}
+.note-flag.is-on{opacity:1}
+
+/* ---------- Password card for edit mode ---------- */
+.edit-card{height:auto;padding:16px 20px 56px;text-align:left}
+.edit-title{margin:0 40px 20px 0;font:400 24px/1.15 var(--sub);color:var(--ink)}
+.edit-label{display:block;font:400 14px/20px var(--body);color:var(--ink)}
+.edit-field{display:block;width:100%;height:44px;margin-top:4px;padding:0 12px;border:1px solid #737373;border-radius:8px;background:#fff;font:400 16px/1 var(--sub);color:var(--ink)}
+.edit-field:focus{outline:2px solid var(--green);outline-offset:1px}
+.edit-note{min-height:20px;margin:8px 0 0;font:400 14px/20px var(--body);color:#b80000}
+
+/* ---------- Drawings that have landed: small transparent PNGs, tilted,
+   placed by notes.js clear of the portrait, the nav bar and all text ---------- */
+.notes-landing{position:absolute;left:0;right:0;top:0;height:0;pointer-events:none;z-index:2}
+.landed{position:absolute;rotate:var(--rot)}
+.landed img{display:block;width:100%;height:100%}
+.landed-remove{display:none}
+.notes-edit .landed{pointer-events:auto;outline:1px dashed rgba(34,34,34,.35);outline-offset:4px}
+.notes-edit .landed-remove{display:grid;place-items:center;position:absolute;right:-12px;top:-12px;width:24px;height:24px;padding:0;border:0;border-radius:50%;
+  background:#222;color:#fff;cursor:pointer;rotate:calc(var(--rot) * -1)}
+.notes-edit .landed-remove:hover{background:#b3261e}
+
+/* Phones: headings one size down */
+@media (max-width:767px){
+  .mark-squiggle{width:140px;margin-top:96px}
+  .leave-mark{font-size:24px}
+  .leave-mark span::after{height:10px;bottom:-1px}
+  .note-hint{font-size:18px}
+}
+@media (prefers-reduced-motion:reduce){ .leave-mark span::after{transition:none} .mark-squiggle path{animation:none;stroke-dashoffset:0} }

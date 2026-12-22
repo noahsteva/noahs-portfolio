@@ -1,0 +1,109 @@
+/* =========================================================
+   Case study page (MoreDent). Layout from Figma "Case study":
+   white sheet 12px from the sides and 64px from the top,
+   gallery (fluid) + info column (302px), 16px padding, 12px gaps.
+   ========================================================= */
+@font-face{font-family:"Open Sans";src:url(assets/fonts/OpenSans.woff2) format("woff2");font-weight:400;font-display:swap}
+
+html.case-open{overflow:hidden}   /* html only: hiding body overflow too would break the sticky home stage */
+
+.case{position:fixed;inset:0;z-index:40;background:var(--bg)}
+.case[hidden]{display:none}
+.case:focus{outline:none}
+
+.case-sheet{position:absolute;left:var(--m);right:var(--m);top:64px;bottom:0;background:#fff;border-radius:var(--radius) var(--radius) 0 0;
+  display:grid;grid-template-columns:minmax(0,1fr) 302px;gap:var(--m);padding:var(--l) var(--l) 0;overflow:hidden}
+
+/* Gallery: the only thing that scrolls */
+.case-gallery{height:100%;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;display:flex;flex-direction:column;gap:var(--m);padding-bottom:var(--l)}
+.case-gallery::-webkit-scrollbar{display:none}
+.row{display:flex;gap:var(--m);align-items:flex-start;flex:none}
+/* Each slot takes its media's own shape; pairs share one height, so nothing is cropped */
+.slot{position:relative;flex:var(--ar,1.7778) 1 0;aspect-ratio:var(--ar,1.7778);min-width:0;overflow:hidden;background:#ececec}
+.slot img,.slot video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.slot img{opacity:0;transition:opacity 400ms var(--ease)}
+.slot img.is-loaded{opacity:1}
+.slot video{opacity:0;transition:opacity 400ms var(--ease)}
+.slot video.is-playing{opacity:1}
+
+/* A video shown whole on its own grey (Ards 1) */
+.slot-contain{background:#d3d3d3}
+.slot-contain video{object-fit:contain}
+
+/* Browser mockup (built to match MoreDent 2.jpg: 1296px window in a 1920×1080 frame) */
+.slot-browser{background:rgb(216,216,218)}
+.browser{position:absolute;inset:0}
+.browser-window{position:absolute;left:16.25%;width:67.5%;top:9.07%;height:81.85%;background:#fff;border-radius:6px;overflow:hidden;
+  box-shadow:0 2px 8px rgba(0,0,0,.18);container-type:inline-size}
+.browser-bar{position:relative;height:3.24cqw;background:#f1f1f1;display:flex;align-items:center;gap:.54cqw;padding-left:1.27cqw}
+.browser-bar i{width:.85cqw;height:.85cqw;border-radius:50%;background:#d9d9d9}
+.browser-url{position:absolute;left:29.17%;width:41.6%;top:50%;translate:0 -50%;height:1.54cqw;background:#fff;border-radius:.39cqw;
+  display:flex;align-items:center;justify-content:center;font:400 .9cqw/1 "Open Sans",Arial,sans-serif;color:#555;letter-spacing:.01em}
+.browser-content{position:absolute;left:0;right:0;top:3.24cqw;bottom:0;background:#0b57ff}
+.browser-content video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:0;transition:opacity 400ms var(--ease)}
+.browser-content video.is-playing{opacity:1}
+
+/* Info column: fixed while the gallery scrolls */
+.case-info{display:flex;flex-direction:column;justify-content:space-between;gap:var(--xl);padding:0 0 var(--m);overflow-y:auto;scrollbar-width:none}
+.case-info::-webkit-scrollbar{display:none}
+.case-title{display:flex;justify-content:space-between;align-items:flex-start}
+.case-title h2{font:300 36px/1.1 var(--header);color:#000}   /* H3 */
+.case-close{border:0;background:none;padding:6px;margin:-6px -6px 0 0;color:var(--ink);cursor:pointer;transition:color 200ms var(--ease)}
+.case-close:hover,.case-close:focus-visible{color:var(--muted)}
+.case-close svg{display:block}
+.case-close:focus-visible{outline-offset:-2px}
+.case-gallery:focus-visible{outline-offset:-2px}
+.case-lede{margin-top:var(--s);font:400 18px/1.25 var(--sub);color:var(--ink)}
+.case-body{margin-top:var(--l);display:grid;font-size:16px;line-height:1.25;color:var(--ink)}
+/* Desktop: the paragraphs share one spot and take turns */
+.case-body p{grid-area:1 / 1}
+.case-body p:not(.is-on){visibility:hidden}
+.case-line-mask{overflow:clip;overflow-clip-margin:2px}
+.case-meta{margin:0;display:flex;flex-direction:column}
+.case-meta>div{display:grid;grid-template-columns:52px 1fr;gap:var(--m);padding:var(--m) 0;border-top:1px solid var(--ink)}
+.case-meta>div:first-child{border-top:0;padding-top:0}
+.case-meta dt{font-size:16px;line-height:24px;color:var(--ink)}
+.case-meta dd{margin:0;display:flex;flex-wrap:wrap;gap:var(--xs)}
+/* Skills: little black squares with white logos, just above the tags */
+.skill-sqs{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:var(--xs)}
+.skill-sq{width:22px;height:22px;border-radius:6px;background:#000;display:grid;place-items:center}
+.skill-sq img{width:12px;height:12px;display:block}
+.tag{background:var(--bg);color:var(--green);border-radius:var(--2xl);padding:var(--xs) var(--s);font-size:12px;line-height:16px}
+.credits{flex-direction:column;gap:2px!important;font-size:14px;line-height:24px;color:var(--ink)}
+
+/* Pieces that fade in after the expand */
+.case .fade-in{opacity:0}
+
+/* Transition helpers */
+.case-morph{position:fixed!important;translate:none!important;z-index:45;margin:0;box-sizing:border-box;overflow:hidden;transform:none!important;pointer-events:none!important;visibility:visible!important}
+.case-morph,.case-morph *{transition:none!important}
+.card.is-flying .card-link{visibility:hidden}
+html.case-open .nav{opacity:1!important;transform:none!important;pointer-events:auto!important}
+
+/* Phone: text above the gallery, normal scrolling */
+@media (max-width:767px){
+  .case{overflow-y:auto}
+  .case-sheet{position:relative;left:auto;right:auto;top:auto;bottom:auto;margin:64px var(--m) 0;display:flex;flex-direction:column-reverse;padding:var(--l)}
+  .case-gallery{height:auto;overflow:visible}
+  .case-info{overflow:visible}
+  .case-body{display:flex;flex-direction:column;gap:1em}
+  .case-body p{visibility:visible!important}
+  .case-title h2{font-size:24px}
+  .case-lede{font-size:16px}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .slot img,.slot video,.browser-content video{transition:none}
+}
+
+/* Short laptop screens: tighten the text column so the credits show */
+@media (min-width:768px) and (max-height:795px){
+  .case-info{gap:var(--m)}
+  .case-title h2{font-size:30px}
+  .case-lede{font-size:16px;margin-top:var(--xs)}
+  .case-body{font-size:15px;line-height:1.2;margin-top:var(--m)}
+  .case-meta>div{padding:6px 0}
+  .case-meta dt{font-size:15px;line-height:22px}
+  .tag{padding:2px var(--s)}
+  .credits{gap:0!important;line-height:19px}
+}

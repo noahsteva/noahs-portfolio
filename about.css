@@ -1,0 +1,64 @@
+/* =========================================================
+   About page (Figma "About" 2658:587). A fixed layer that scrolls
+   on its own, slides in from the right of home.
+   ========================================================= */
+.about{position:fixed;inset:0;z-index:30;background:none;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}
+.about::-webkit-scrollbar{display:none}
+.about[hidden]{display:none}
+.about-inner{position:relative;min-height:100%;display:flex;flex-direction:column;align-items:center;text-align:center;
+  padding:88px var(--2xl) 160px;overflow-x:clip}
+
+/* Scroll hint, same as home: sits at the bottom of the first screen, fades once you scroll */
+.about .about-hint{position:absolute;left:50%;translate:-50% 0;order:0;top:calc(100svh - 80px);bottom:auto;z-index:3;transition:opacity 300ms var(--ease)}
+.about .about-hint.is-gone{opacity:0}
+.about-hint p{margin:0}
+
+.about-portrait{width:clamp(280px,calc(100svh - 400px),480px);max-width:100%}   /* portrait, intro and hint share the first screen */
+.about-portrait img{display:block;width:100%;height:auto}
+.about-intro{margin-top:var(--s);max-width:560px;font:300 36px/1.04 var(--header);color:var(--ink)}   /* H3 */
+
+/* Work history: each role slides in from its side as it scrolls into view */
+.about-roles{list-style:none;margin:220px 0 0;padding:0;display:flex;flex-direction:column;gap:48px}
+.role{--role-gap:-2px}  /* a clear 4px from the title descenders to the company cap height */
+.role h2{margin:0;font:300 36px/1.1 var(--header);color:var(--green)}                 /* H3 */
+.role p{margin-top:var(--role-gap,0px);font:400 18px/1.2 var(--sub);color:#000}  /* H5 */
+
+/* Skills: app-style tiles in brand colours, name on hover (body 2) */
+.about-skills{margin-top:240px}
+.about-skills h2{font:300 36px/1.1 var(--header);color:var(--ink)}
+.skills{list-style:none;margin:var(--l) 0 0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:var(--s)}
+.skill{position:relative;width:72px;height:72px;border-radius:var(--radius);outline:none}
+.skill img{display:block;width:100%;height:100%;border-radius:var(--radius);overflow:hidden;
+  transition:transform 250ms var(--ease),box-shadow 250ms var(--ease)}
+.skill span{position:absolute;left:50%;top:calc(100% + 8px);translate:-50% 4px;white-space:nowrap;font-size:14px;line-height:18px;color:var(--ink);
+  opacity:0;pointer-events:none;transition:opacity 200ms var(--ease),translate 200ms var(--ease)}
+.skill:hover img,.skill:focus-visible img{transform:translateY(-3px);box-shadow:0 10px 24px rgba(34,34,34,.18)}
+.skill:hover span,.skill:focus-visible span{opacity:1;translate:-50% 0}
+
+.about-bottom{position:absolute;left:var(--2xl);bottom:var(--2xl)}
+
+/* Phones: one column, every heading one size down */
+@media (max-width:767px){
+  .about-inner{padding:96px var(--l) 120px}
+  .about-portrait{width:min(320px,80vw)}
+  .about-intro{font-size:24px;line-height:1.1}                  /* H4 */
+  .about-roles{margin-top:140px;gap:48px}
+  .role h2,.about-skills h2{font-size:24px}                     /* H4 */
+  .role{--role-gap:-1px}
+  .role p{font-size:16px}                                       /* body */
+  .about-skills{margin-top:160px}
+  .skills{max-width:312px}
+  .skill{width:56px;height:56px}
+  .about-bottom{left:0;right:0;display:flex;justify-content:center}
+}
+@media (hover:none){
+  .skill:hover img{transform:none;box-shadow:none}
+}
+.nobr{white-space:nowrap}
+
+/* Phones held sideways */
+@media (orientation:landscape) and (max-height:500px){
+  .about-inner{padding-top:64px}
+  .about-portrait{width:min(150px,38svh)}
+  .about-intro{font-size:24px;line-height:1.1;max-width:480px}
+}

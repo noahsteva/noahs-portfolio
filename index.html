@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html class="is-loading" lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Noah Rubin · Brand and Systems Designer</title>
+<meta name="description" content="Noah Rubin is a brand and systems designer based in Tel Aviv, building identities that make complex businesses simple to recognise.">
+<meta name="theme-color" content="#ddd7cf">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="favicon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<!-- Share preview. Once the domain is chosen, og:url and the two image paths must become full https:// addresses -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Noah Rubin">
+<meta property="og:title" content="Noah Rubin · Brand and Systems Designer">
+<meta property="og:description" content="Noah Rubin is a brand and systems designer based in Tel Aviv, building identities that make complex businesses simple to recognise.">
+<meta property="og:image" content="share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A green crayon drawing of Noah’s head beside the words Noah Rubin, Brand and Systems Designer">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="share.jpg">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="loader.css">
+<link rel="stylesheet" href="case.css">
+<link rel="stylesheet" href="work.css">
+<link rel="stylesheet" href="about.css">
+<link rel="stylesheet" href="notes.css">
+<link rel="stylesheet" href="contact.css">
+<noscript><style>
+  .loader,.hint,.trail,.contact,.leave-mark,.mark-squiggle,.nav-links,.nav-right .btn,.case-close{display:none!important}
+  html.is-loading,html.is-loading body{overflow:auto}
+  .track{height:auto}.stage{position:relative}.cards{display:none}
+  .work[hidden],.about[hidden],.case[hidden]{display:block;position:relative;inset:auto}
+  .work-bottom,.about-bottom{display:none}
+  .case-sheet{position:relative;inset:auto;display:block;padding:32px}.case-gallery{display:none}
+  .case-body{display:block}.case-body p{visibility:visible!important;margin-bottom:1em}
+</style></noscript>
+</head>
+<body>
+<!-- Shared crayon texture for the hand-drawn SVG lines (kept rendered: filters inside hidden parts don't work) -->
+<svg class="svg-defs" width="0" height="0" aria-hidden="true" focusable="false">
+  <defs><filter id="crayonRough" x="-10%" y="-30%" width="120%" height="160%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="3" result="n"/>
+        <feDisplacementMap in="SourceGraphic" in2="n" scale="2.2" xChannelSelector="R" yChannelSelector="G" result="d"/>
+        <feTurbulence type="fractalNoise" baseFrequency="1.6" numOctaves="1" seed="8" result="g"/>
+        <feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.2 1.5" result="tooth"/>
+        <feComposite in="d" in2="tooth" operator="in"/>
+      </filter>
+  <filter id="crayonFine" x="-30%" y="-10%" width="160%" height="120%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="5" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="1.4" xChannelSelector="R" yChannelSelector="G" result="d"/>
+    <feTurbulence type="fractalNoise" baseFrequency="1.8" numOctaves="1" seed="9" result="g"/>
+    <feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.4 1.6" result="tooth"/>
+    <feComposite in="d" in2="tooth" operator="in"/>
+  </filter></defs>
+</svg>
+
+<!-- Loading screen (loader.js): a scribble bar extends as the site loads, then the green is scribbled out -->
+<div class="loader" id="loader" role="status" aria-label="Loading">
+  <canvas class="loader-wipe" aria-hidden="true"></canvas>
+  <div class="loader-inner">
+    <p class="loader-text">Loading...</p>
+    <canvas class="loader-bar" width="250" height="28" aria-hidden="true"></canvas>
+  </div>
+</div>
+
+
+<!-- Fixed navigation: hides on scroll down, returns on scroll up -->
+<header class="nav" id="nav">
+  <nav class="nav-pill" aria-label="Main">
+    <a class="logo" href="./" aria-label="Noah Rubin, home"><img src="assets/icons/logo.svg" alt=""></a>
+    <div class="nav-links crayon-on-dark">
+      <a href="#work">Work<sup aria-hidden="true">3</sup></a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+  <div class="nav-right">
+    <span class="status"><i aria-hidden="true"></i>Open to new roles</span>
+    <a class="btn" href="#contact">
+      Get in touch
+      <svg width="13.3" height="13.3" viewBox="0 0 13.3011 13.3011" aria-hidden="true"><path d="M13.3011 12.5511C13.3011 12.9654 12.9654 13.3011 12.5511 13.3011H1.23744V11.8012H10.7406L0 1.06066L1.06066 0L11.8012 10.7406V1.23744H13.3011V12.5511Z" fill="currentColor"/></svg>
+    </a>
+  </div>
+</header>
+
+<!-- Crayon cursor trail, sits behind everything except the background -->
+<canvas class="trail" id="trail" aria-hidden="true"></canvas>
+
+<main class="track" id="track">
+  <section class="stage" id="stage">
+
+    <h1 class="intro" id="intro">Hello, my name is Noah and I’m a Brand and Systems Designer based in Tel&nbsp;Aviv</h1>
+
+    <div class="head" id="head">
+      <img class="head-fallback" src="assets/head/crayon/00.webp" alt="A crayon drawing of Noah’s head, turning around. Hover to reveal a photo underneath.">
+      <canvas id="headCanvas" aria-hidden="true"></canvas>
+    </div>
+
+    <div class="cards" id="cards">
+      <article class="card" style="--x:62.66;--y:3.12;--bob:0s">
+        <div class="bob">
+          <a class="card-link" href="#ards" data-case="ards">
+            <div class="card-media"><img src="assets/work/ards.webp" alt="Ards Implants brand visual"></div>
+            <div class="card-info"><div class="card-info-inner">
+              <div class="card-title"><h2>Ards Implants</h2><span>Visual Design</span></div>
+              <p>I refreshed the brand of a precision implant manufacturer as it moved into digital dentistry.</p>
+              <ul class="tags"><li>Brand identity</li><li>Design system</li><li>AI integration</li></ul>
+            </div></div>
+          </a>
+        </div>
+      </article>
+      <article class="card" style="--x:9.14;--y:26.86;--bob:-2.1s">
+        <div class="bob">
+          <a class="card-link" href="#moredent" data-case="moredent">
+            <div class="card-media"><img src="assets/work/moredent.webp" alt="MoreDent brand visual"></div>
+            <div class="card-info"><div class="card-info-inner">
+              <div class="card-title"><h2>MoreDent</h2><span>Visual Design</span></div>
+              <p>I gave Australia’s largest dental technology distributor a brand as digitally forward as its products.</p>
+              <ul class="tags"><li>Brand identity</li><li>Design system</li><li>Art direction</li></ul>
+            </div></div>
+          </a>
+        </div>
+      </article>
+      <article class="card" style="--x:65.78;--y:43.53;--bob:-4.3s">
+        <div class="bob">
+          <a class="card-link" href="#maoz" data-case="maoz">
+            <div class="card-media"><img src="assets/work/maoz.webp" alt="Maoz brand visual"></div>
+            <div class="card-info"><div class="card-info-inner">
+              <div class="card-title"><h2>Maoz</h2><span>Visual Design</span></div>
+              <p>I created a brand that earns a child safeguarding unit the trust of children and institutions alike.</p>
+              <ul class="tags"><li>Brand identity</li><li>Design system</li><li>Art direction</li></ul>
+            </div></div>
+          </a>
+        </div>
+      </article>
+    </div>
+
+    <footer class="bottom">
+      <ul class="text-links crayon-on-light">
+        <li><a href="https://www.linkedin.com/in/noah-rubin-b21593227/" target="_blank" rel="noopener"><span>LinkedIn</span></a></li>
+        <li><a href="mailto:noahsteva@gmail.com"><span>Email</span></a></li>
+      </ul>
+      <div class="hint" id="hint">
+        <!-- a green crayon squiggle that loops down into an arrow -->
+        <svg class="hint-arrow" width="28" height="56" viewBox="0 0 28 56" aria-hidden="true"><path pathLength="1" filter="url(#crayonFine)" d="M14 2 C4 10 24 16 15 23 C8 28 5 19 13 18 C22 17 20 32 14 40 L14 50"/><path pathLength="1" filter="url(#crayonFine)" d="M7 43 L14 52 L21 43"/></svg>
+        <p>Scroll to see my work</p>
+      </div>
+    </footer>
+
+  </section>
+</main>
+
+<!-- ===== Work: all case study cards. Slides in from the left as home slides off to the right ===== -->
+<section class="work" id="work" aria-label="Work" hidden>
+  <h1 class="sr-only">Work</h1>
+  <div class="work-inner">
+    <div class="work-cards">
+      <article class="wcard">
+        <div class="bob" style="--bob:-1.2s">
+          <a class="card-link" href="#ards" data-case="ards">
+            <div class="card-media"><img src="assets/work/ards.webp" alt="Ards Implants brand visual" loading="lazy"></div>
+            <div class="card-info"><div class="card-info-inner">
+              <div class="card-title"><h2>Ards Implants</h2><span>Visual Design</span></div>
+              <p>I refreshed the brand of a precision implant manufacturer as it moved into digital dentistry.</p>
+              <ul class="tags"><li>Brand identity</li><li>Design system</li><li>AI integration</li></ul>
+            </div></div>
+          </a>
+        </div>
+      </article>
+      <article class="wcard">
+        <div class="bob" style="--bob:-3.4s">
+          <a class="card-link" href="#moredent" data-case="moredent">
+            <div class="card-media"><img src="assets/work/moredent.webp" alt="MoreDent brand visual" loading="lazy"></div>
+            <div class="card-info"><div class="card-info-inner">
+              <div class="card-title"><h2>MoreDent</h2><span>Visual Design</span></div>
+              <p>I gave Australia’s largest dental technology distributor a brand as digitally forward as its products.</p>
+              <ul class="tags"><li>Brand identity</li><li>Design system</li><li>Art direction</li></ul>
+            </div></div>
+          </a>
+        </div>
+      </article>
+      <article class="wcard">
+        <div class="bob" style="--bob:-5s">
+          <a class="card-link" href="#maoz" data-case="maoz">
+            <div class="card-media"><img src="assets/work/maoz.webp" alt="Maoz brand visual" loading="lazy"></div>
+            <div class="card-info"><div class="card-info-inner">
+              <div class="card-title"><h2>Maoz</h2><span>Visual Design</span></div>
+              <p>I created a brand that earns a child safeguarding unit the trust of children and institutions alike.</p>
+              <ul class="tags"><li>Brand identity</li><li>Design system</li><li>Art direction</li></ul>
+            </div></div>
+          </a>
+        </div>
+      </article>
+    </div>
+    <footer class="work-bottom">
+      <ul class="text-links crayon-on-light">
+        <li><a href="https://www.linkedin.com/in/noah-rubin-b21593227/" target="_blank" rel="noopener"><span>LinkedIn</span></a></li>
+        <li><a href="mailto:noahsteva@gmail.com"><span>Email</span></a></li>
+      </ul>
+    </footer>
+  </div>
+</section>
+
+<!-- ===== About: slides in from the right as everything else swipes left ===== -->
+<section class="about" id="about" aria-label="About" hidden>
+  <h1 class="sr-only">About Noah</h1>
+  <div class="about-inner">
+    <div class="hint about-hint" id="aboutHint" aria-hidden="true">
+      <svg class="hint-arrow" width="28" height="56" viewBox="0 0 28 56" aria-hidden="true"><path pathLength="1" filter="url(#crayonFine)" d="M14 2 C4 10 24 16 15 23 C8 28 5 19 13 18 C22 17 20 32 14 40 L14 50"/><path pathLength="1" filter="url(#crayonFine)" d="M7 43 L14 52 L21 43"/></svg>
+      <p>Scroll to get to know me</p>
+    </div>
+    <div class="about-portrait"><img id="aboutPortrait" src="assets/head/photo/00.webp" alt="Noah, turning around" width="480" height="480"></div>
+    <p class="about-intro">I’m Noah, a brand and systems designer. For five years I’ve built identities that make complex businesses simple to recognise, and easy to grow with.</p>
+
+    <ol class="about-roles" aria-label="Work history">
+      <li class="role" data-from="left"><div class="role-in"><h2>Brand and systems designer <span class="nobr">(2024–now)</span></h2><p>Ards Implants</p></div></li>
+      <li class="role" data-from="right"><div class="role-in"><h2>Lead brand designer <span class="nobr">(2023–2024)</span></h2><p>MoreDent</p></div></li>
+      <li class="role" data-from="left"><div class="role-in"><h2>Graphic designer <span class="nobr">(2022–2023)</span></h2><p>Reebelo</p></div></li>
+    </ol>
+
+    <section class="about-skills" aria-labelledby="skillsTitle">
+      <h2 id="skillsTitle">Skills</h2>
+      <ul class="skills">
+        <li class="skill" tabindex="0"><img src="assets/skills/illustrator.svg" alt="" width="72" height="72"><span>Adobe Illustrator</span></li>
+        <li class="skill" tabindex="0"><img src="assets/skills/photoshop.svg" alt="" width="72" height="72"><span>Adobe Photoshop</span></li>
+        <li class="skill" tabindex="0"><img src="assets/skills/indesign.svg" alt="" width="72" height="72"><span>Adobe InDesign</span></li>
+        <li class="skill" tabindex="0"><img src="assets/skills/figma.svg" alt="" width="72" height="72"><span>Figma</span></li>
+        <li class="skill" tabindex="0"><img src="assets/skills/webflow.svg" alt="" width="72" height="72"><span>Webflow</span></li>
+        <li class="skill" tabindex="0"><img src="assets/skills/claude.svg" alt="" width="72" height="72"><span>Claude</span></li>
+        <li class="skill" tabindex="0"><img src="assets/skills/after-effects.svg" alt="" width="72" height="72"><span>Adobe After Effects</span></li>
+        <li class="skill" tabindex="0"><img src="assets/skills/blender.svg" alt="" width="72" height="72"><span>Blender</span></li>
+        <li class="skill" tabindex="0"><img src="assets/skills/keyshot.webp" alt="" width="72" height="72"><span>KeyShot</span></li>
+      </ul>
+    </section>
+
+    <!-- a loose crayon squiggle that keeps drawing itself above the button -->
+    <svg class="mark-squiggle" viewBox="0 0 220 80" aria-hidden="true">
+      <path pathLength="1" filter="url(#crayonRough)" d="M8 50 C24 22 44 18 50 36 C56 54 36 62 34 48 C32 32 62 20 82 30 C100 39 92 62 80 56 C66 49 92 22 116 26 C138 30 136 58 122 56 C108 54 122 24 148 28 C170 31 166 56 154 54 C142 52 158 26 184 30 C200 33 206 44 212 38"/>
+    </svg>
+    <button class="leave-mark" id="leaveMark" type="button" aria-haspopup="dialog"><span>Leave a mark</span></button>
+
+    <footer class="about-bottom">
+      <ul class="text-links crayon-on-light">
+        <li><a href="https://www.linkedin.com/in/noah-rubin-b21593227/" target="_blank" rel="noopener"><span>LinkedIn</span></a></li>
+        <li><a href="mailto:noahsteva@gmail.com"><span>Email</span></a></li>
+      </ul>
+    </footer>
+  </div>
+</section>
+
+<!-- "Leave a mark": draw a picture (notes.js) -->
+<div class="note-dialog" id="noteDialog" role="dialog" aria-modal="true" aria-labelledby="noteHint" hidden>
+  <div class="note-card">
+    <p class="note-hint" id="noteHint">Draw a picture</p>
+    <canvas class="note-pad" aria-label="Drawing area"></canvas>
+    <button class="note-close" type="button" aria-label="Close">
+      <svg width="13.5" height="13.5" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 1l12 12M13 1L1 13" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+    </button>
+    <p class="note-flag" role="alert"></p>
+    <button class="note-submit" type="button"><span>Submit</span></button>
+  </div>
+</div>
+
+<!-- Password for removing drawings, at #about-edit (notes.js) -->
+<div class="note-dialog" id="editDialog" role="dialog" aria-modal="true" aria-labelledby="editTitle" hidden>
+  <form class="note-card edit-card">
+    <h2 class="edit-title" id="editTitle">Edit drawings</h2>
+    <button class="note-close" type="button" aria-label="Close">
+      <svg width="13.5" height="13.5" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 1l12 12M13 1L1 13" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+    </button>
+    <label class="edit-label">Password <input class="edit-field" type="password" name="password" autocomplete="current-password" aria-describedby="editNote" required></label>
+    <p class="edit-note" id="editNote" role="alert"></p>
+    <button class="note-submit" type="submit"><span>Unlock</span></button>
+  </form>
+</div>
+
+<!-- ===== Contact (contact.js): sits above every page and drops in from the top ===== -->
+<section class="contact" id="contact" aria-label="Contact" hidden>
+  <h1 class="sr-only">Contact</h1>
+  <form class="contact-form" id="contactForm" novalidate>
+    <textarea class="contact-field" name="message" placeholder="Send a message*" aria-label="Your message" aria-required="true" aria-describedby="contactNote" maxlength="5000"></textarea>
+    <input class="contact-field" type="email" name="email" placeholder="example@email.com*" aria-label="Your email" aria-required="true" aria-describedby="contactNote" autocomplete="email" inputmode="email">
+    <!-- a box only bots fill in -->
+    <input class="contact-hp" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <div class="contact-row">
+      <p class="contact-note" id="contactNote" role="status" aria-live="polite"></p>
+      <button class="btn contact-send" type="submit"><span>Submit</span>
+        <svg width="13.3" height="13.3" viewBox="0 0 13.3011 13.3011" aria-hidden="true"><path d="M13.3011 12.5511C13.3011 12.9654 12.9654 13.3011 12.5511 13.3011H1.23744V11.8012H10.7406L0 1.06066L1.06066 0L11.8012 10.7406V1.23744H13.3011V12.5511Z" fill="currentColor"/></svg>
+      </button>
+    </div>
+  </form>
+</section>
+
+<!-- ===== Case study: MoreDent (nothing here loads until the card is clicked) ===== -->
+<section class="case" data-case="moredent" aria-label="MoreDent case study" hidden>
+  <div class="case-sheet">
+    <div class="case-gallery" tabindex="0" role="region" aria-label="Project images">
+          <div data-p="intro" class="row row-full"><div class="slot" style="--ar:1.7773"><img class="case-hero" data-src="assets/moredent/md-01.webp" alt="MoreDent logo on a blue light gradient"></div></div>
+          <div data-p="intro" class="row row-full"><div class="slot slot-browser" style="--ar:1.7778">
+            <div class="browser" role="img" aria-label="The MoreDent website in a browser">
+              <div class="browser-window">
+                <div class="browser-bar"><i></i><i></i><i></i><span class="browser-url">moredent.com.au</span></div>
+                <div class="browser-content"><video data-src="assets/moredent/md-02-site.mp4" muted loop playsinline preload="none"></video></div>
+              </div>
+            </div></div></div>
+          <div data-p="ai" class="row row-full"><div class="slot" style="--ar:1.7773"><img data-src="assets/moredent/md-03.webp" alt="Social posts for referring implant dentists" decoding="async"></div></div>
+          <div data-p="refresh" class="row row-full"><div class="slot" style="--ar:1.7773"><img data-src="assets/moredent/md-04.webp" alt="Business cards with the gradient light" decoding="async"></div></div>
+          <div data-p="photo" class="row row-pair"><div class="slot" style="--ar:0.8891"><img data-src="assets/moredent/md-05.webp" alt="Product photography: implant tool in blue light" decoding="async"></div><div class="slot" style="--ar:0.8891"><img data-src="assets/moredent/md-06.webp" alt="Product photography: membrane held in tweezers" decoding="async"></div></div>
+          <div data-p="photo" class="row row-full"><div class="slot" style="--ar:1.7773"><img data-src="assets/moredent/md-07.webp" alt="Social carousel with clinical photography" decoding="async"></div></div>
+          <div data-p="photo" class="row row-pair"><div class="slot" style="--ar:0.8891"><img data-src="assets/moredent/md-08.webp" alt="Clinician at work, lit in dental blue" decoding="async"></div><div class="slot" style="--ar:0.8891"><img data-src="assets/moredent/md-09.webp" alt="Clinician portrait in blue light" decoding="async"></div></div>
+          <div data-p="photo" class="row row-full"><div class="slot" style="--ar:1.7773"><img data-src="assets/moredent/md-22.webp" alt="MoreDent expo stand" decoding="async"></div></div>
+          <div data-p="photo" class="row row-pair"><div class="slot" style="--ar:0.8250"><img data-src="assets/moredent/md-10.webp" alt="3D printer producing surgical guides" decoding="async"><video data-src="assets/moredent/md-10.mp4" muted loop playsinline preload="none" aria-hidden="true"></video></div><div class="slot" style="--ar:0.8250"><img data-src="assets/moredent/md-11.webp" alt="Technician inspecting work through a loupe" decoding="async"><video data-src="assets/moredent/md-11.mp4" muted loop playsinline preload="none" aria-hidden="true"></video></div></div>
+          <div data-p="ai" class="row row-full"><div class="slot" style="--ar:1.7778"><img data-src="assets/moredent/md-20.webp" alt="Guided Case campaign visual" decoding="async"><video data-src="assets/moredent/md-20.mp4" muted loop playsinline preload="none" aria-hidden="true"></video></div></div>
+          <div data-p="refresh" class="row row-pair"><div class="slot" style="--ar:0.8891"><img data-src="assets/moredent/md-12.webp" alt="The MoreDent symbol in brushed metal on blue" decoding="async"></div><div class="slot" style="--ar:0.8263"><img data-src="assets/moredent/md-13.webp" alt="The MoreDent symbol in brushed metal, turning" decoding="async"><video data-src="assets/moredent/md-13.mp4" muted loop playsinline preload="none" aria-hidden="true"></video></div></div>
+          <div data-p="refresh" class="row row-full"><div class="slot" style="--ar:1.7773"><img data-src="assets/moredent/md-21.webp" alt="Website sections on the gradient" decoding="async"></div></div>
+          <div data-p="refresh" class="row row-pair"><div class="slot" style="--ar:0.8891"><img data-src="assets/moredent/md-14.webp" alt="Printed surgical guide, close-up" decoding="async"></div><div class="slot" style="--ar:0.8891"><img data-src="assets/moredent/md-15.webp" alt="Printed surgical guide on white" decoding="async"></div></div>
+          <div data-p="refresh" class="row row-full"><div class="slot" style="--ar:1.7778"><img data-src="assets/moredent/md-16.webp" alt="Service tiles animating in the interface" decoding="async"><video data-src="assets/moredent/md-16.mp4" muted loop playsinline preload="none" aria-hidden="true"></video></div></div>
+          <div data-p="refresh" class="row row-full"><div class="slot" style="--ar:1.7773"><img data-src="assets/moredent/md-24.webp" alt="MoreDent packaging" decoding="async"></div></div>
+          <div data-p="refresh" class="row row-full"><div class="slot" style="--ar:1.7773"><img data-src="assets/moredent/md-17.webp" alt="Event stage screen: Unlock more from start to smile" decoding="async"></div></div>
+          <div data-p="refresh" class="row row-pair"><div class="slot" style="--ar:0.8891"><img data-src="assets/moredent/md-18.webp" alt="Pattern of MoreDent symbols" decoding="async"></div><div class="slot" style="--ar:0.8891"><img data-src="assets/moredent/md-19.webp" alt="MoreDent tote bag" decoding="async"></div></div>
+          <div data-p="refresh" class="row row-full"><div class="slot" style="--ar:1.7773"><img data-src="assets/moredent/md-23.webp" alt="Brochure spreads" decoding="async"></div></div>
+    </div>
+    <aside class="case-info" aria-label="About the project">
+      <div class="case-top">
+        <div class="case-title"><h2>MoreDent</h2>
+          <button class="case-close" type="button" aria-label="Close case study">
+            <svg width="13.5" height="13.5" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 1l12 12M13 1L1 13" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+        <p class="case-lede">I gave Australia’s largest dental technology distributor a brand as digitally forward as its products.</p>
+        <div class="case-body">
+          <p data-p="intro">MoreDent equips clinics and labs across Australia with the technology behind modern dentistry. My aim was to make it look as innovative as it is, without losing the clinical trust a medical brand depends on. The new brand positions MoreDent as the digital leader in its field, while staying precise enough for the clinicians who rely on it.</p>
+          <p data-p="refresh">I began the refresh by taking the gradient out of the logo. The mark became a clean, single-colour symbol, and I turned the gradient into light that moves through the whole system: behind photography, across signage, and on packaging and screens.</p>
+          <p data-p="photo">I kept dental blue at the core, but recast it as precise rather than clinical. I art directed photography that leans into the technology, with close crops of instruments, scanners and printed guides that show the craft behind every implant.</p>
+          <p data-p="ai">I built the system to scale, too: I fed it into AI tools, and it now drives automated campaign production.</p>
+        </div>
+      </div>
+      <dl class="case-meta">
+        <div><dt>Skills</dt><dd><ul class="skill-sqs"><li class="skill-sq" title="Illustrator"><img src="assets/skills-mono/illustrator.svg" alt="Illustrator"></li><li class="skill-sq" title="Photoshop"><img src="assets/skills-mono/photoshop.svg" alt="Photoshop"></li><li class="skill-sq" title="InDesign"><img src="assets/skills-mono/indesign.svg" alt="InDesign"></li><li class="skill-sq" title="Figma"><img src="assets/skills-mono/figma.svg" alt="Figma"></li><li class="skill-sq" title="Webflow"><img src="assets/skills-mono/webflow.svg" alt="Webflow"></li><li class="skill-sq" title="After Effects"><img src="assets/skills-mono/after-effects.svg" alt="After Effects"></li><li class="skill-sq" title="Blender"><img src="assets/skills-mono/blender.svg" alt="Blender"></li><li class="skill-sq" title="KeyShot"><img src="assets/skills-mono/keyshot.png" alt="KeyShot"></li></ul></dd></div>
+        <div><dt>Role</dt><dd><span class="tag">Brand designer</span><span class="tag">Art director</span></dd></div>
+        <div><dt>Scope</dt><dd><span class="tag">Brand identity</span><span class="tag">Design system</span><span class="tag">Art direction</span><span class="tag">Photography</span><span class="tag">Motion</span><span class="tag">Packaging</span><span class="tag">Environmental graphics</span><span class="tag">AI integration</span></dd></div>
+        <div><dt>Sector</dt><dd><span class="tag">Health</span><span class="tag">Technology</span></dd></div>
+        <div><dt>Credits</dt><dd class="credits"><span>Rick Carneiro (Graphic Designer)</span><span>Dmitri Cherkasski (Filmographer and Photographer)</span></dd></div>
+      </dl>
+    </aside>
+  </div>
+</section>
+
+<!-- ===== Case study: Ards Implants ===== -->
+<section class="case" data-case="ards" aria-label="Ards Implants case study" hidden>
+  <div class="case-sheet">
+    <div class="case-gallery" tabindex="0" role="region" aria-label="Project images">
+          <div data-p="intro" class="row row-full"><div class="slot" style="--ar:1.7773"><img class="case-hero" data-src="assets/ards/ar-00.webp" alt="Ards Implants wordmark on a deep pulsing blue"></div></div>
+          <div data-p="intro" class="row row-full"><div class="slot slot-contain" style="--ar:1.7778"><video data-src="assets/ards/ar-01.mp4" muted loop playsinline preload="none" aria-label="Implants spiralling through space"></video></div></div>
+          <div data-p="refresh" class="row row-pair"><div class="slot" style="--ar:0.8891"><img data-src="assets/ards/ar-03.webp" alt="The old and revised Ards logo" decoding="async"></div><div class="slot" style="--ar:0.8891"><img data-src="assets/ards/ar-04.webp" alt="The revised Ards wordmark" decoding="async"></div></div>
+          <div data-p="refresh" class="row row-full"><div class="slot" style="--ar:1.7773"><img data-src="assets/ards/ar-05.webp" alt="Banner: your end-to-end implant partner" decoding="async"></div></div>
+          <div data-p="refresh" class="row row-pair"><div class="slot" style="--ar:0.8891"><img data-src="assets/ards/ar-06.webp" alt="Render of an implant in deep blue light" decoding="async"></div><div class="slot" style="--ar:0.8891"><img data-src="assets/ards/ar-07.webp" alt="Render of an implant and abutment assembly" decoding="async"></div></div>
+          <div data-p="icons" class="row row-full"><div class="slot" style="--ar:1.7773"><img data-src="assets/ards/ar-08.webp" alt="Implant catalogue spreads" decoding="async"></div></div>
+          <div data-p="icons" class="row row-pair"><div class="slot" style="--ar:0.8891"><img data-src="assets/ards/ar-09.webp" alt="Icons for implants, restoration, guides, and tools and kits" decoding="async"></div><div class="slot" style="--ar:0.8891"><img data-src="assets/ards/ar-10.webp" alt="Restorative Options render" decoding="async"></div></div>
+          <div data-p="icons" class="row row-full"><div class="slot" style="--ar:1.7773"><img data-src="assets/ards/ar-11.webp" alt="Product line lockups with their icons" decoding="async"></div></div>
+          <div data-p="ai" class="row row-full"><div class="slot" style="--ar:1.7773"><img data-src="assets/ards/ar-12.webp" alt="Social posts for each product line" decoding="async"></div></div>
+          <div data-p="refresh" class="row row-pair"><div class="slot" style="--ar:0.8891"><img data-src="assets/ards/ar-13.webp" alt="The Ards symbol embroidered on black" decoding="async"></div><div class="slot" style="--ar:0.8891"><img data-src="assets/ards/ar-14.webp" alt="Ards business cards" decoding="async"></div></div>
+          <div data-p="icons" class="row row-full"><div class="slot" style="--ar:1.7778"><img data-src="assets/ards/ar-15.webp" alt="Platform options for an abutment" decoding="async"><video data-src="assets/ards/ar-15.mp4" muted loop playsinline preload="none" aria-hidden="true"></video></div></div>
+          <div data-p="intro" class="row row-full"><div class="slot" style="--ar:1.7773"><img data-src="assets/ards/ar-16.webp" alt="Anodising in the Ards factory" decoding="async"></div></div>
+          <div data-p="intro" class="row row-pair"><div class="slot" style="--ar:0.8891"><img data-src="assets/ards/ar-17.webp" alt="Sand blasting implants" decoding="async"></div><div class="slot" style="--ar:0.8891"><img data-src="assets/ards/ar-18.webp" alt="Implants being cleaned in a beaker" decoding="async"></div></div>
+          <div data-p="intro" class="row row-full"><div class="slot" style="--ar:1.7773"><img data-src="assets/ards/ar-19.webp" alt="Ards renders on screens in an exhibition hall" decoding="async"></div></div>
+          <div data-p="intro" class="row row-full"><div class="slot" style="--ar:1.7778"><img data-src="assets/ards/ar-20.webp" alt="The digital workflow: scan, plan, final restoration" decoding="async"><video data-src="assets/ards/ar-20.mp4" muted loop playsinline preload="none" aria-hidden="true"></video></div></div>
+          <div data-p="refresh" class="row row-pair"><div class="slot" style="--ar:0.8891"><img data-src="assets/ards/ar-21.webp" alt="Render of an Ards tool, close-up" decoding="async"></div><div class="slot" style="--ar:0.8897"><img data-src="assets/ards/ar-22.webp" alt="Render of an Ards tool" decoding="async"><video data-src="assets/ards/ar-22.mp4" muted loop playsinline preload="none" aria-hidden="true"></video></div></div>
+          <div data-p="ai" class="row row-full"><div class="slot" style="--ar:1.7773"><img data-src="assets/ards/ar-23.webp" alt="Social posts" decoding="async"></div></div>
+          <div data-p="icons" class="row row-full"><div class="slot" style="--ar:1.7778"><img data-src="assets/ards/ar-24.webp" alt="The Ards implant range" decoding="async"><video data-src="assets/ards/ar-24.mp4" muted loop playsinline preload="none" aria-hidden="true"></video></div></div>
+          <div data-p="icons" class="row row-pair"><div class="slot" style="--ar:0.8891"><img data-src="assets/ards/ar-25.webp" alt="Ards implant packaging" decoding="async"></div><div class="slot" style="--ar:0.8891"><img data-src="assets/ards/ar-26.webp" alt="The implant range, named" decoding="async"></div></div>
+          <div data-p="icons" class="row row-full"><div class="slot" style="--ar:1.7773"><img data-src="assets/ards/ar-27.webp" alt="The Ards colour palette" decoding="async"></div></div>
+    </div>
+    <aside class="case-info" aria-label="About the project">
+      <div class="case-top">
+        <div class="case-title"><h2>Ards Implants</h2>
+          <button class="case-close" type="button" aria-label="Close case study">
+            <svg width="13.5" height="13.5" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 1l12 12M13 1L1 13" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+        <p class="case-lede">I refreshed the brand of a precision implant manufacturer as it moved into digital dentistry.</p>
+        <div class="case-body">
+          <p data-p="intro">Ards Implants makes its own dental implants in-house, to exacting tolerances. When it began selling a complete digital workflow, I gave it a brand that speaks to both the factory floor and the software. I rebuilt the identity, created its 3D renders and animation, and made the system ready for AI-driven campaigns.</p>
+          <p data-p="refresh">I was asked to refresh the identity without touching the symbol, so I rebuilt everything around it. I made a deep, pulsing blue the brand’s signal, and art directed high-fidelity renders that turn threads, tolerances and finishes into something close to sculpture.</p>
+          <p data-p="icons">The implant range was complicated, so I simplified it. I designed a family of icons that sets each line apart and shows what makes it unique, so clinicians can find the right product at a glance.</p>
+          <p data-p="ai">I also made the system ready for AI: fed into AI tools, it now powers automated campaign production.</p>
+        </div>
+      </div>
+      <dl class="case-meta">
+        <div><dt>Skills</dt><dd><ul class="skill-sqs"><li class="skill-sq" title="Illustrator"><img src="assets/skills-mono/illustrator.svg" alt="Illustrator"></li><li class="skill-sq" title="Photoshop"><img src="assets/skills-mono/photoshop.svg" alt="Photoshop"></li><li class="skill-sq" title="InDesign"><img src="assets/skills-mono/indesign.svg" alt="InDesign"></li><li class="skill-sq" title="Figma"><img src="assets/skills-mono/figma.svg" alt="Figma"></li><li class="skill-sq" title="Webflow"><img src="assets/skills-mono/webflow.svg" alt="Webflow"></li><li class="skill-sq" title="Claude"><img src="assets/skills-mono/claude.svg" alt="Claude"></li><li class="skill-sq" title="After Effects"><img src="assets/skills-mono/after-effects.svg" alt="After Effects"></li><li class="skill-sq" title="Blender"><img src="assets/skills-mono/blender.svg" alt="Blender"></li><li class="skill-sq" title="KeyShot"><img src="assets/skills-mono/keyshot.png" alt="KeyShot"></li></ul></dd></div>
+        <div><dt>Role</dt><dd><span class="tag">Brand designer</span><span class="tag">Art director</span><span class="tag">Design engineer</span></dd></div>
+        <div><dt>Scope</dt><dd><span class="tag">Brand identity</span><span class="tag">Design system</span><span class="tag">AI integration</span><span class="tag">3D animation</span><span class="tag">Art direction</span><span class="tag">Photography</span><span class="tag">Motion</span><span class="tag">Packaging</span></dd></div>
+        <div><dt>Sector</dt><dd><span class="tag">Health</span><span class="tag">Technology</span></dd></div>
+      </dl>
+    </aside>
+  </div>
+</section>
+
+<!-- ===== Case study: Maoz ===== -->
+<section class="case" data-case="maoz" aria-label="Maoz case study" hidden>
+  <div class="case-sheet">
+    <div class="case-gallery" tabindex="0" role="region" aria-label="Project images">
+          <div data-p="intro" class="row row-full"><div class="slot" style="--ar:1.7773"><img class="case-hero" data-src="assets/maoz/mz-00.webp" alt="Maoz wordmark and the safeguarding children line"></div></div>
+          <div data-p="intro" class="row row-full"><div class="slot" style="--ar:1.7773"><img data-src="assets/maoz/mz-02.webp" alt="Safeguarding Children brochure" decoding="async"></div></div>
+          <div data-p="audience" class="row row-full"><div class="slot" style="--ar:1.7773"><img data-src="assets/maoz/mz-03.webp" alt="Posters: who can I talk to, when do I speak up, how do I speak up" decoding="async"></div></div>
+          <div data-p="audience" class="row row-full"><div class="slot" style="--ar:1.7773"><img data-src="assets/maoz/mz-04.webp" alt="We are always here to listen, with illustration" decoding="async"></div></div>
+          <div data-p="symbol" class="row row-full"><div class="slot" style="--ar:1.7773"><img data-src="assets/maoz/mz-05.webp" alt="Sub-brands: eSafety, Families &amp; Community, Values &amp; Behaviour" decoding="async"></div></div>
+          <div data-p="symbol" class="row row-full"><div class="slot" style="--ar:1.7773"><img data-src="assets/maoz/mz-06.webp" alt="Safeguarding framework print with sub-brand icons" decoding="async"></div></div>
+          <div data-p="warmth" class="row row-full"><div class="slot" style="--ar:1.7773"><img data-src="assets/maoz/mz-07.webp" alt="Social posts with illustration" decoding="async"></div></div>
+          <div data-p="warmth" class="row row-full"><div class="slot" style="--ar:1.7773"><img data-src="assets/maoz/mz-08.webp" alt="eSafety presentation slides" decoding="async"></div></div>
+          <div data-p="warmth" class="row row-pair"><div class="slot" style="--ar:0.8891"><img data-src="assets/maoz/mz-09.webp" alt="Maoz T-shirt with handwritten type" decoding="async"></div><div class="slot" style="--ar:0.8891"><img data-src="assets/maoz/mz-10.webp" alt="Maoz cap with the hamsa" decoding="async"></div></div>
+          <div data-p="symbol" class="row row-pair"><div class="slot" style="--ar:0.8891"><img data-src="assets/maoz/mz-11.webp" alt="eSafety eye icons" decoding="async"></div><div class="slot" style="--ar:0.8891"><img data-src="assets/maoz/mz-12.webp" alt="Values &amp; Behaviour gear icons" decoding="async"></div></div>
+          <div data-p="warmth" class="row row-full"><div class="slot" style="--ar:1.7773"><img data-src="assets/maoz/mz-13.webp" alt="Maoz lanyards" decoding="async"></div></div>
+          <div data-p="warmth" class="row row-full"><div class="slot" style="--ar:1.7773"><img data-src="assets/maoz/mz-14.webp" alt="Booklet: how to deal with a confronting situation" decoding="async"></div></div>
+          <div data-p="warmth" class="row row-full"><div class="slot" style="--ar:1.7773"><img data-src="assets/maoz/mz-15.webp" alt="Maoz business cards" decoding="async"></div></div>
+          <div data-p="warmth" class="row row-pair"><div class="slot" style="--ar:0.8891"><img data-src="assets/maoz/mz-16.webp" alt="Maoz pencil" decoding="async"></div><div class="slot" style="--ar:0.8891"><img data-src="assets/maoz/mz-17.webp" alt="Child Safety Standards book" decoding="async"></div></div>
+          <div data-p="warmth" class="row row-full"><div class="slot" style="--ar:1.7773"><img data-src="assets/maoz/mz-18.webp" alt="The Maoz colour palette" decoding="async"></div></div>
+    </div>
+    <aside class="case-info" aria-label="About the project">
+      <div class="case-top">
+        <div class="case-title"><h2>Maoz</h2>
+          <button class="case-close" type="button" aria-label="Close case study">
+            <svg width="13.5" height="13.5" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 1l12 12M13 1L1 13" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+        <p class="case-lede">I created a brand that earns a child safeguarding unit the trust of children and institutions alike.</p>
+        <div class="case-body">
+          <p data-p="intro">Maoz helps institutions put child safety at the centre of how they work. I built its identity from the ground up: a protective symbol, three sub-brands, and a warm visual language that speaks to community leaders and to the children they protect.</p>
+          <p data-p="audience">My challenge was to speak to two audiences at once: the community leaders who adopt Maoz’s standards, and the children those standards protect. The brand had to be professional, sensitive and playful, all at the same time.</p>
+          <p data-p="symbol">I built the identity around a hamsa, a protective hand that also reads as a signal to stop, with an eye at its centre watching over the community. From it I developed sub-brands for eSafety, Families &amp; Community, and Values &amp; Behaviour, each with its own colour and icon.</p>
+          <p data-p="warmth">Safeguarding can easily feel cold or stern, and I wanted to avoid that. I brought in generous colour, warm illustration and handwritten type to make Maoz open and inclusive: an organisation institutions want to work with, and one children feel safe around.</p>
+        </div>
+      </div>
+      <dl class="case-meta">
+        <div><dt>Skills</dt><dd><ul class="skill-sqs"><li class="skill-sq" title="Illustrator"><img src="assets/skills-mono/illustrator.svg" alt="Illustrator"></li><li class="skill-sq" title="Photoshop"><img src="assets/skills-mono/photoshop.svg" alt="Photoshop"></li><li class="skill-sq" title="InDesign"><img src="assets/skills-mono/indesign.svg" alt="InDesign"></li></ul></dd></div>
+        <div><dt>Role</dt><dd><span class="tag">Brand designer</span><span class="tag">Art director</span></dd></div>
+        <div><dt>Scope</dt><dd><span class="tag">Brand identity</span><span class="tag">Design system</span><span class="tag">Art direction</span><span class="tag">Sub-branding</span><span class="tag">Iconography</span><span class="tag">Illustration</span><span class="tag">Print</span><span class="tag">Merchandise</span><span class="tag">Social media</span></dd></div>
+        <div><dt>Sector</dt><dd><span class="tag">Education</span><span class="tag">Community</span><span class="tag">Child safety</span></dd></div>
+      </dl>
+    </aside>
+  </div>
+</section>
+
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/SplitText.min.js"></script>
+<script src="head.js"></script>
+<script src="main.js"></script>
+<script src="work.js"></script>
+<script src="about.js"></script>
+<script src="notes.js"></script>
+<script src="contact.js"></script>
+<script src="loader.js"></script>
+<script src="case.js"></script>
+</body>
+</html>
