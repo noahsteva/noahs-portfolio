@@ -291,8 +291,11 @@ if (!calm) {
   const cards = gsap.utils.toArray(".card");
 
   document.fonts.ready.then(() => {
-    // The intro wraps naturally, so it is re-split into lines whenever the width changes
-    let split = null, tl = null, lastW = innerWidth;
+    // The intro wraps naturally, so it is re-split into lines whenever its width or text style changes
+    // (a change of height alone can switch the layout)
+    let split = null, tl = null;
+    const shape = () => { const s = getComputedStyle(intro); return [innerWidth, intro.clientWidth, s.fontSize, s.textAlign].join(); };
+    let last = shape();
     const build = () => {
       const progress = tl ? tl.scrollTrigger.progress : 0;
       if (tl) { tl.scrollTrigger.kill(); tl.kill(); }
@@ -329,8 +332,9 @@ if (!calm) {
     build();
     let rt = 0;
     addEventListener("resize", () => {
-      if (innerWidth === lastW) return;
-      lastW = innerWidth;
+      const now = shape();
+      if (now === last) return;
+      last = now;
       clearTimeout(rt); rt = setTimeout(build, 150);
     });
 
