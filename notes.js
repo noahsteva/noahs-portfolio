@@ -23,7 +23,7 @@ const dialog = document.getElementById("noteDialog");
 const card = dialog.querySelector(".note-card");
 const pad = dialog.querySelector(".note-pad");
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
-const W = 340, H = 300, MAX_NOTES = 40, SIZE = 90, SAVE = 360;   // SIZE: the longer side of a landed drawing; SAVE: of its file
+const W = 340, H = 300, MAX_NOTES = 50, SIZE = 90, SMALLEST = 36, SAVE = 360;   // SIZE: the longer side of a landed drawing, down to SMALLEST when crowded; SAVE: of its file
 const GREEN = getComputedStyle(document.documentElement).getPropertyValue("--green").trim() || "#2e541e";
 
 /* ---------- Storage (shared, on Supabase) ---------- */
@@ -59,10 +59,13 @@ async function token() {
 }
 const editing = () => about.classList.contains("notes-edit");
 const store = {
-  // newest first; in edit mode the ones waiting for approval come before the rest
+  // The newest 50 that are public: a 51st takes the oldest one's place (it stays in the database).
+  // In edit mode the ones waiting for approval come first, on top of those 50.
   async list() {
     const all = editing() && await token();
-    return call(`/rest/v1/drawings?select=id,drawing,ratio,rot,status&order=${all ? "status.asc," : ""}created_at.desc&limit=${MAX_NOTES}${all ? "" : "&status=eq.shown"}`, { token: all });
+    const get = (status, limit) => call(`/rest/v1/drawings?select=id,drawing,ratio,rot,status&status=eq.${status}&order=created_at.desc&limit=${limit}`, { token: all });
+    const [held, shown] = await Promise.all([all ? get("held", 50) : [], get("shown", MAX_NOTES)]);
+    return [...held, ...shown];
   },
   add: note => call("/functions/v1/draw", { method: "POST", body: note, wait: 40000 }),
   async approve(id) { return call(`/rest/v1/drawings?id=eq.${id}`, { method: "PATCH", body: { status: "shown" }, token: await token() }); },
@@ -213,8 +216,8 @@ function blockers() {
 }
 const hit = (a, b) => a.l < b.r && a.r > b.l && a.t < b.b && a.b > b.t;
 
-function footprint(n) {
-  const w = n.ratio >= 1 ? SIZE : SIZE * n.ratio, h = n.ratio >= 1 ? SIZE / n.ratio : SIZE;
+function footprint(n, size) {
+  const w = n.ratio >= 1 ? size : size * n.ratio, h = n.ratio >= 1 ? size / n.ratio : size;
   const a = Math.abs(n.rot) * Math.PI / 180;
   return { w, h, bw: w * Math.cos(a) + h * Math.sin(a), bh: w * Math.sin(a) + h * Math.cos(a) };
 }
@@ -235,23 +238,36 @@ async function render() {
   const intro = about.querySelector(".about-intro");
   const topH = intro.offsetTop + intro.offsetHeight;
   const blocked = blockers();
-  const placed = [];
-  const nodes = [];
-  // newest first, so a fresh drawing always finds a spot
-  for (const n of notes) {
-    if (!n.drawing || !n.drawing.startsWith("data:image/png")) continue;
-    const f = footprint(n), rnd = seeded(n.id);
-    let spot = null;
-    for (let i = 0; i < 300 && !spot; i++) {
+  const good = notes.filter(n => n.drawing && n.drawing.startsWith("data:image/png"));
+  // Newest first, so a fresh drawing always finds a spot
+  const place = size => {
+    const placed = [];
+    for (const n of good) {
+      const f = footprint(n, size), rnd = seeded(n.id);
+      const maxX = Math.max(0, areaW - f.bw), maxY = Math.max(0, areaH - f.bh);
+      const at = (x, y) => {
+        const box = { l: x, t: y, r: x + f.bw, b: y + f.bh, n, f };
+        return !blocked.some(b => hit(box, b)) && !placed.some(b => hit(box, b)) && placed.push(box);
+      };
+      let done = false;
       // try the top (around the portrait) first, then anywhere clear on the page
-      const h = i < 150 ? topH : areaH;
-      const x = rnd() * Math.max(0, areaW - f.bw), y = rnd() * Math.max(0, h - f.bh);
-      const box = { l: x, t: y, r: x + f.bw, b: y + f.bh };
-      if (blocked.some(b => hit(box, b)) || placed.some(b => hit(box, b))) continue;
-      spot = box;
+      for (let i = 0; i < 300 && !done; i++) done = at(rnd() * maxX, rnd() * (i < 150 ? Math.max(0, topH - f.bh) : maxY));
+      // no luck: look through the whole page in small steps, starting somewhere random
+      const cols = Math.floor(maxX / 10) + 1, rows = Math.floor(maxY / 10) + 1, from = Math.floor(rnd() * cols * rows);
+      for (let i = 0; i < cols * rows && !done; i++) { const k = (from + i) % (cols * rows); done = at((k % cols) * 10, Math.floor(k / cols) * 10); }
+      if (!done) break;                // full at this size
     }
-    if (!spot) continue;               // no clear spot left: it waits rather than cover anything
-    placed.push(spot);
+    return placed;                     // one without a clear spot waits rather than cover anything
+  };
+  // Full size while they all fit; on a crowded page (a phone, mostly) they shrink together
+  let best = [];
+  for (let size = SIZE; size >= SMALLEST && best.length < good.length; size -= 6) {
+    const p = place(size);
+    if (p.length > best.length) best = p;
+  }
+  const nodes = [];
+  for (const spot of best) {
+    const { n, f } = spot;
     const el = document.createElement("div");
     el.className = n.status === "held" ? "landed is-held" : "landed"; el.dataset.id = n.id;
     el.style.cssText = `left:${spot.l + (f.bw - f.w) / 2}px;top:${spot.t + (f.bh - f.h) / 2}px;width:${f.w}px;height:${f.h}px;--rot:${n.rot}deg`;
