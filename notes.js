@@ -4,16 +4,14 @@
    slightly tilted, somewhere on About that is clear of the spinning
    portrait, the nav bar and every piece of text.
 
-   Edit mode: open About as #about-edit, enter the password, and each
-   drawing gets a ✕. The password check runs in the browser, so it keeps
-   people out of the page but can't protect shared data: that needs the
-   server sign-in described below.
+   Storage: a Supabase database that every visitor shares. The browser
+   can only read approved drawings. New ones go to the "draw" function
+   (it lives in the Supabase project), which checks them on the server: it shows
+   them, holds them for approval, or refuses them.
 
-   Storage: for now drawings are kept in this browser (localStorage),
-   so each visitor only sees their own. When the site goes online,
-   swap `store` for the shared database (same three functions), check
-   each drawing with an AI moderation model on the server before it is
-   saved, and put edit mode behind a sign-in.
+   Edit mode: open About as #about-edit and sign in. Each drawing gets
+   a ✕, and one that is waiting for approval gets a ✓ too. The database
+   itself checks who is signed in, so the page can't be talked round.
    ========================================================= */
 (() => {
 "use strict";
@@ -25,25 +23,50 @@ const dialog = document.getElementById("noteDialog");
 const card = dialog.querySelector(".note-card");
 const pad = dialog.querySelector(".note-pad");
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
-const W = 340, H = 300, MAX_NOTES = 40, SIZE = 90;   // SIZE: the longer side of a landed drawing
+const W = 340, H = 300, MAX_NOTES = 40, SIZE = 90, SAVE = 360;   // SIZE: the longer side of a landed drawing; SAVE: of its file
 const GREEN = getComputedStyle(document.documentElement).getPropertyValue("--green").trim() || "#2e541e";
 
-/* ---------- Storage (local for now) ---------- */
-const KEY = "folio-drawings";
+/* ---------- Storage (shared, on Supabase) ---------- */
+// This key is meant to be public: the database's own rules decide what it can do
+const DB = "https://qahbmnhpkmtbthfegouv.supabase.co", DB_KEY = "sb_publishable_eplyl4icfRpyP4WDQnanjA_HUhz9-FV";
+const SESSION = "folio-edit";                        // the sign-in, remembered until the tab closes
+const session = {
+  get() { try { return JSON.parse(sessionStorage.getItem(SESSION)); } catch { return null; } },
+  set(s) { try { s ? sessionStorage.setItem(SESSION, JSON.stringify(s)) : sessionStorage.removeItem(SESSION); } catch {} }
+};
+async function call(path, { method = "GET", body, token, wait = 15000 } = {}) {
+  const headers = { apikey: DB_KEY };
+  if (body) headers["Content-Type"] = "application/json";
+  if (token) headers.Authorization = `Bearer ${token}`;
+  const stop = new AbortController(), t = setTimeout(() => stop.abort(), wait);
+  try {
+    const res = await fetch(DB + path, { method, headers, body: body && JSON.stringify(body), signal: stop.signal });
+    const data = await res.json().catch(() => null);
+    if (!res.ok) throw Object.assign(new Error(`Request failed (${res.status})`), { status: res.status, data });
+    return data;
+  } finally { clearTimeout(t); }
+}
+async function signIn(grant, body) {
+  const r = await call(`/auth/v1/token?grant_type=${grant}`, { method: "POST", body });
+  session.set({ token: r.access_token, refresh: r.refresh_token, until: Date.now() + (r.expires_in - 60) * 1000 });
+}
+async function token() {
+  const s = session.get();
+  if (!s) return null;
+  if (Date.now() < s.until) return s.token;
+  try { await signIn("refresh_token", { refresh_token: s.refresh }); return session.get().token; }
+  catch { session.set(null); syncEdit(); return null; }
+}
+const editing = () => about.classList.contains("notes-edit");
 const store = {
+  // newest first; in edit mode the ones waiting for approval come before the rest
   async list() {
-    try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch { return []; }
+    const all = editing() && await token();
+    return call(`/rest/v1/drawings?select=id,drawing,ratio,rot,status&order=${all ? "status.asc," : ""}created_at.desc&limit=${MAX_NOTES}${all ? "" : "&status=eq.shown"}`, { token: all });
   },
-  async add(note) {
-    const all = (await this.list()).concat(note).slice(-MAX_NOTES);
-    for (;;) {
-      try { localStorage.setItem(KEY, JSON.stringify(all)); break; }
-      catch { if (!all.length) break; all.shift(); }        // full: drop the oldest
-    }
-  },
-  async remove(id) {
-    localStorage.setItem(KEY, JSON.stringify((await this.list()).filter(n => n.id !== id)));
-  }
+  add: note => call("/functions/v1/draw", { method: "POST", body: note, wait: 40000 }),
+  async approve(id) { return call(`/rest/v1/drawings?id=eq.${id}`, { method: "PATCH", body: { status: "shown" }, token: await token() }); },
+  async remove(id) { return call(`/rest/v1/drawings?id=eq.${id}`, { method: "DELETE", token: await token() }); }
 };
 
 /* ---------- Drawing pad ---------- */
@@ -88,9 +111,11 @@ function trimmed() {
   x0 = Math.max(0, x0 - padPx); y0 = Math.max(0, y0 - padPx);
   x1 = Math.min(cw - 1, x1 + padPx); y1 = Math.min(ch - 1, y1 + padPx);
   const w = x1 - x0 + 1, h = y1 - y0 + 1;
-  const out = document.createElement("canvas"); out.width = w; out.height = h;
-  out.getContext("2d").drawImage(pad, x0, y0, w, h, 0, 0, w, h);
-  return { png: out.toDataURL("image/png"), ratio: w / h };
+  const k = Math.min(1, SAVE / Math.max(w, h));
+  const out = document.createElement("canvas"); out.width = Math.max(1, Math.round(w * k)); out.height = Math.max(1, Math.round(h * k));
+  const o = out.getContext("2d"); o.imageSmoothingQuality = "high";
+  o.drawImage(pad, x0, y0, w, h, 0, 0, out.width, out.height);
+  return out.toDataURL("image/png");
 }
 
 /* ---------- Open / close ---------- */
@@ -99,7 +124,7 @@ const behind = [document.getElementById("nav"), about];      // out of reach whi
 const lock = on => behind.forEach(el => { el.inert = on; });
 function open() {
   opener = document.activeElement;
-  drawn = false; sizePad(); card.classList.remove("has-mark");
+  drawn = false; sizePad(); card.classList.remove("has-mark", "is-sent"); say("");
   dialog.hidden = false;
   lock(true);
   dialog.querySelector(".note-close").focus({ preventScroll: true });
@@ -121,18 +146,36 @@ addEventListener("keydown", e => { if (e.key === "Escape" && !dialog.hidden) clo
 addEventListener("folio:pageleave", e => { if (e.detail === "about") { dialog.hidden = true; lock(false); } });
 
 /* ---------- Submit ---------- */
-dialog.querySelector(".note-submit").addEventListener("click", async () => {
-  const pic = drawn && trimmed();
-  if (!pic) { if (!calm) gsap.fromTo(card, { x: -6 }, { x: 0, duration: 0.4, ease: "elastic.out(1,0.3)" }); return; }
-  const note = {
-    id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
-    drawing: pic.png, ratio: +pic.ratio.toFixed(3),
-    rot: +(Math.random() * 16 - 8).toFixed(1), at: Date.now()
-  };
-  await store.add(note);
+const flag = dialog.querySelector(".note-flag"), submit = dialog.querySelector(".note-submit");
+function say(text, good) {
+  flag.textContent = text;
+  flag.classList.toggle("is-on", !!text);
+  flag.classList.toggle("is-good", !!good);
+}
+const WHY = {
+  422: "That one can’t go up here. Try drawing something else.",
+  429: "That’s enough drawings for today. Come back tomorrow!"
+};
+let sending = false;
+submit.addEventListener("click", async () => {
+  if (sending) return;
+  const png = drawn && trimmed();
+  if (!png) { if (!calm) gsap.fromTo(card, { x: -6 }, { x: 0, duration: 0.4, ease: "elastic.out(1,0.3)" }); return; }
+  sending = true; say("Sending…", true); card.classList.add("is-sending");
+  let note = null, why = "";
+  try { note = await store.add({ drawing: png, rot: +(Math.random() * 16 - 8).toFixed(1) }); }
+  catch (e) { why = WHY[e.status] || "Something went wrong. Please try again."; }
+  sending = false; card.classList.remove("is-sending");
+  if (!note) { say(why); return; }
+  if (note.status !== "shown") {
+    say("Thank you! It will appear once I’ve had a look.", true);
+    card.classList.add("is-sent");
+    if (!dialog.hidden) dialog.querySelector(".note-close").focus({ preventScroll: true });
+    return;
+  }
   await close();
   // glide to where it will land, then it pops in
-  await render();
+  await reload();
   const el = landing.querySelector(`[data-id="${note.id}"]`);
   if (el && !calm) gsap.set(el.firstChild, { scale: 0, opacity: 0 });
   const y = el ? Math.max(0, el.offsetTop - about.clientHeight * 0.4) : 0;
@@ -176,9 +219,16 @@ function footprint(n) {
   return { w, h, bw: w * Math.cos(a) + h * Math.sin(a), bh: w * Math.sin(a) + h * Math.cos(a) };
 }
 
+let notes = [], fresh = 0, renders = 0;              // fresh: when the list was last loaded
+const reload = () => { fresh = 0; return render(); };
 async function render() {
   if (about.hidden) return;
-  const notes = await store.list();
+  const turn = ++renders;
+  if (!fresh || Date.now() - fresh > 30000) {
+    try { notes = await store.list(); fresh = Date.now(); }
+    catch (e) { console.warn("Drawings didn’t load:", e.message); }   // the page is fine without them
+  }
+  if (turn !== renders || about.hidden) return;      // a newer call has taken over
   const areaW = inner.clientWidth;
   // the landing area: anywhere on About that is clear (beside the portrait first, on wide screens)
   const areaH = inner.offsetHeight;
@@ -188,7 +238,7 @@ async function render() {
   const placed = [];
   const nodes = [];
   // newest first, so a fresh drawing always finds a spot
-  for (const n of notes.slice().reverse()) {
+  for (const n of notes) {
     if (!n.drawing || !n.drawing.startsWith("data:image/png")) continue;
     const f = footprint(n), rnd = seeded(n.id);
     let spot = null;
@@ -203,17 +253,27 @@ async function render() {
     if (!spot) continue;               // no clear spot left: it waits rather than cover anything
     placed.push(spot);
     const el = document.createElement("div");
-    el.className = "landed"; el.dataset.id = n.id;
+    el.className = n.status === "held" ? "landed is-held" : "landed"; el.dataset.id = n.id;
     el.style.cssText = `left:${spot.l + (f.bw - f.w) / 2}px;top:${spot.t + (f.bh - f.h) / 2}px;width:${f.w}px;height:${f.h}px;--rot:${n.rot}deg`;
     const img = new Image(); img.alt = "A drawing left by a visitor"; img.src = n.drawing; el.append(img);
-    const x = document.createElement("button");
-    x.type = "button"; x.className = "landed-remove"; x.setAttribute("aria-label", "Remove this drawing");
-    x.innerHTML = '<svg width="9" height="9" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 1l12 12M13 1L1 13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
-    x.addEventListener("click", async () => { await store.remove(n.id); render(); });
-    el.append(x);
+    if (editing()) {
+      if (n.status === "held") el.append(tool("landed-approve", "Approve this drawing", "M1 7.5l4 4L13 2.5", () => store.approve(n.id)));
+      el.append(tool("landed-remove", "Remove this drawing", "M1 1l12 12M13 1L1 13", () => store.remove(n.id)));
+    }
     nodes.push(el);
   }
   landing.replaceChildren(...nodes);
+}
+function tool(name, label, path, act) {
+  const b = document.createElement("button");
+  b.type = "button"; b.className = `landed-tool ${name}`; b.setAttribute("aria-label", label);
+  b.innerHTML = `<svg width="9" height="9" viewBox="0 0 14 14" aria-hidden="true"><path d="${path}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  b.addEventListener("click", async () => {
+    b.disabled = true;
+    try { await act(); } catch (e) { console.warn(e.message); }
+    reload();
+  });
+  return b;
 }
 function land(id) {
   const el = landing.querySelector(`[data-id="${id}"] img`);
@@ -222,29 +282,20 @@ function land(id) {
 }
 
 /* ---------- Edit mode (#about-edit) ---------- */
-// Only a salted hash of the password is kept here, never the password itself
-const EDIT_SALT = "51dbd8119ffb2d57d880eba835800b8f", EDIT_HASH = "7a361c18cf73e76c1cd12e431f58d966053f1a87d8c60a82030d1b56066e5434", EDIT_ROUNDS = 600000;
-const EDIT_OK = "folio-edit";                        // remembered until the tab closes
 const gate = document.getElementById("editDialog");
-const gateForm = gate.querySelector("form"), gateInput = gateForm.elements.password, gateNote = gate.querySelector(".edit-note");
-const bytes = hex => Uint8Array.from(hex.match(/../g), h => parseInt(h, 16));
-const unlocked = () => { try { return sessionStorage.getItem(EDIT_OK) === "1"; } catch { return false; } };
+const gateForm = gate.querySelector("form"), gateNote = gate.querySelector(".edit-note");
 
-async function rightPassword(text) {
-  const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(text), "PBKDF2", false, ["deriveBits"]);
-  const bits = await crypto.subtle.deriveBits({ name: "PBKDF2", hash: "SHA-256", salt: bytes(EDIT_SALT), iterations: EDIT_ROUNDS }, key, 256);
-  return [...new Uint8Array(bits)].map(b => b.toString(16).padStart(2, "0")).join("") === EDIT_HASH;
-}
 function showGate(on) {
   if (gate.hidden === !on) return;
   gate.hidden = !on;
   lock(on);
   gateForm.reset(); gateNote.textContent = "";
-  if (on) gateInput.focus({ preventScroll: true });
+  if (on) gateForm.elements.email.focus({ preventScroll: true });
 }
 function syncEdit() {
-  const wanted = location.hash === "#about-edit", ok = unlocked();
+  const wanted = location.hash === "#about-edit", ok = !!session.get(), was = editing();
   about.classList.toggle("notes-edit", wanted && ok);
+  if (was !== editing()) reload();
   showGate(wanted && !ok);
 }
 const leaveGate = () => { showGate(false); location.hash = "#about"; };
@@ -252,11 +303,13 @@ gateForm.addEventListener("submit", async e => {
   e.preventDefault();
   const go = gateForm.querySelector("[type=submit]");
   go.disabled = true; gateNote.textContent = "";
-  const ok = await rightPassword(gateInput.value.trim()).catch(() => false);
+  const { email, password } = gateForm.elements;
+  let why = "";
+  try { await signIn("password", { email: email.value.trim(), password: password.value }); }
+  catch (err) { why = err.status === 400 ? "That email or password isn’t right." : err.status === 429 ? "Too many tries. Please wait a few minutes." : "Something went wrong. Please try again."; }
   go.disabled = false;
-  if (!ok) { gateNote.textContent = "That password isn’t right."; gateInput.select(); return; }
-  try { sessionStorage.setItem(EDIT_OK, "1"); } catch {}
-  if (location.hash === "#about-edit") { showGate(false); about.classList.add("notes-edit"); }
+  if (why) { gateNote.textContent = why; password.select(); return; }
+  syncEdit();
 });
 gate.querySelector(".note-close").addEventListener("click", leaveGate);
 gate.addEventListener("keydown", e => { if (e.key === "Escape") { e.stopPropagation(); leaveGate(); } });
