@@ -34,6 +34,25 @@ function pickCard() {
 }
 pickCard();
 
+/* ---------- Phone: the story runs through the images ----------
+   Each part of the text (data-show in index.html) is followed by the images it
+   talks about, named by file. On desktop the gallery keeps its own order. */
+const galleryRows = [...gallery.children];
+const story = [heroSlot.closest(".row")];
+caseEl.querySelectorAll(".case-body [data-show]").forEach(part => {
+  const text = document.createElement("p");
+  text.className = "case-beat";
+  text.textContent = part.textContent;
+  story.push(text, ...part.dataset.show.split(" ").map(name => gallery.querySelector(`[data-src*="/${name}"]`).closest(".row")));
+});
+let arranged = "desktop";
+function arrange() {
+  const want = isPhone() ? "phone" : "desktop";
+  if (want === arranged) return;
+  arranged = want;
+  gallery.replaceChildren(...(want === "phone" ? story : galleryRows));
+}
+
 let loaded = false, isOpen = false, busy = false, openedFromHome = false;
 
 /* ---------- Loading: only after a card is clicked ---------- */
@@ -100,7 +119,7 @@ function giveFocusBack() {
 }
 
 /* ---------- Helpers ---------- */
-const fades = () => [info, ...gallery.querySelectorAll(".row")].filter(el => !el.contains(hero));
+const fades = () => [info, ...gallery.children].filter(el => !el.contains(hero));
 const rectOf = el => el.getBoundingClientRect();
 const box = r => ({ left: r.left, top: r.top, width: r.width, height: r.height });
 const onScreen = r => r.top + r.height > 0 && r.top < innerHeight && r.left + r.width > 0 && r.left < innerWidth;
@@ -160,6 +179,7 @@ function openCase(animate) {
   if (isOpen || busy) return;
   isOpen = true;
   pickCard();
+  arrange();
   load();
   html.classList.add("case-open");
   caseEl.hidden = false;
@@ -341,7 +361,7 @@ addEventListener("resize", () => {
   if (innerWidth === lastW) return;
   lastW = innerWidth;
   if (!isOpen) { unsplit(); return; }
-  const key = current; current = null; unsplit(); showPara(key || "intro", false);
+  const key = current; current = null; unsplit(); arrange(); showPara(key || "intro", false);
 });
 
 /* ---------- Routing: the case's #hash opens it, leaving it closes ---------- */
