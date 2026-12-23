@@ -137,6 +137,14 @@ ul{padding:0;list-style:none}
 .tags{display:flex;flex-wrap:wrap;gap:var(--xs)}
 .tags li{background:var(--bg);color:var(--blue);border-radius:var(--2xl);padding:var(--xs) var(--s);font-size:12px;line-height:14px}
 
+/* Phones: a button in place of the tags */
+.card-view{display:none;align-self:flex-start;background:var(--green);color:var(--bg);border-radius:var(--2xl);padding:var(--s) var(--l);font-size:14px;line-height:16px;white-space:nowrap}
+@media (max-width:767px),(hover:none) and (orientation:landscape) and (max-height:500px){
+  .card-info .tags{display:none}
+  .card-view{display:block}
+  .card-link{touch-action:manipulation}      /* a double tap opens the case study instead of zooming */
+}
+
 /* Hover: the frame grows around the image, which stays put; info fades up just after */
 .card.is-open .card-link,.card:hover .card-link,.card-link:focus-visible{--pad:12px;transform:translateY(-4px);box-shadow:0 18px 40px rgba(34,34,34,.16),0 2px 6px rgba(34,34,34,.06)}
 .card.is-open .card-media img,.card:hover .card-media img,.card-link:focus-visible .card-media img{transform:scale(1.04)}

@@ -252,7 +252,7 @@ if (!calm) {
 
 /* =========================================================
    Cards on touch screens: tap opens the info, tap again closes,
-   double tap opens the case study
+   double tap opens the case study (so does one tap on its button)
    ========================================================= */
 {
   const cards = [...document.querySelectorAll(".card")];
@@ -261,6 +261,7 @@ if (!calm) {
     const link = card.querySelector(".card-link");
     link.addEventListener("click", e => {
       if (matchMedia("(hover: hover)").matches) return;   // mouse: hover handles it
+      if (e.target.closest(".card-view")) return;           // the button: the link simply opens
       e.preventDefault();
       const now = performance.now();
       if (lastCard === card && now - lastTap < 350) {
