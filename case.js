@@ -34,16 +34,17 @@ function pickCard() {
 }
 pickCard();
 
-/* ---------- Phone: the story runs through the images ----------
-   Each part of the text (data-show in index.html) is followed by the images it
-   talks about, named by file. On desktop the gallery keeps its own order. */
+/* ---------- Phone: the text runs through the images ----------
+   Each whole paragraph goes in front of the image it talks about (data-before in
+   index.html). The images keep their order; not every image has a paragraph. */
 const galleryRows = [...gallery.children];
-const story = [heroSlot.closest(".row")];
-caseEl.querySelectorAll(".case-body [data-show]").forEach(part => {
+const story = [...galleryRows];
+caseEl.querySelectorAll(".case-body [data-before]").forEach(para => {
   const text = document.createElement("p");
   text.className = "case-beat";
-  text.textContent = part.textContent;
-  story.push(text, ...part.dataset.show.split(" ").map(name => gallery.querySelector(`[data-src*="/${name}"]`).closest(".row")));
+  text.textContent = para.textContent;
+  const row = gallery.querySelector(`[data-src*="/${para.dataset.before}"]`).closest(".row");
+  story.splice(story.indexOf(row), 0, text);
 });
 let arranged = "desktop";
 function arrange() {

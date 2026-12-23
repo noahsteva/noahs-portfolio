@@ -55,7 +55,7 @@ html.case-open{overflow:hidden}   /* html only: hiding body overflow too would b
 .case-gallery:focus-visible{outline-offset:-2px}
 .case-lede{margin-top:var(--s);font:400 18px/1.25 var(--sub);color:var(--ink)}
 .case-body{margin-top:var(--l);display:grid;font-size:16px;line-height:1.25;color:var(--ink)}
-/* Phone only: a part of the text between the images it talks about (case.js) */
+/* Phone only: a paragraph in front of the image it talks about (case.js) */
 .case-beat{margin:var(--l) 0;font-size:16px;line-height:1.35;color:var(--ink)}
 /* Desktop: the paragraphs share one spot and take turns */
 .case-body p{grid-area:1 / 1}
