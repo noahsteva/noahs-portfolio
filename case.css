@@ -114,3 +114,8 @@ html.case-open .nav{opacity:1!important;transform:none!important;pointer-events:
 @media (min-width:768px) and (max-height:640px){
   .case-meta>div{padding:3px 0}
 }
+@media (min-width:768px) and (max-height:620px){
+  .case-info{gap:var(--s)}
+  .case-body{margin-top:var(--s)}
+  .case-body h3{font-size:20px}
+}

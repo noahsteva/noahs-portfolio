@@ -355,6 +355,7 @@ gallery.addEventListener("scroll", () => {
   const mid = rectOf(gallery).top + gallery.clientHeight * 0.5;
   let key = rows[0].dataset.p;
   for (const r of rows) { if (rectOf(r).top <= mid) key = r.dataset.p; else break; }
+  if (gallery.scrollTop + gallery.clientHeight >= gallery.scrollHeight - 2) key = rows[rows.length - 1].dataset.p;   // the end: always the last one
   showPara(key, true);
 }, { passive: true });
 
