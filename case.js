@@ -40,9 +40,9 @@ pickCard();
 const galleryRows = [...gallery.children];
 const story = [...galleryRows];
 caseEl.querySelectorAll(".case-body [data-before]").forEach(para => {
-  const text = document.createElement("p");
+  const text = para.cloneNode(true);             // with its subtitle, if it has one
   text.className = "case-beat";
-  text.textContent = para.textContent;
+  text.removeAttribute("data-p"); text.removeAttribute("data-before");
   const row = gallery.querySelector(`[data-src*="/${para.dataset.before}"]`).closest(".row");
   story.splice(story.indexOf(row), 0, text);
 });
@@ -186,7 +186,7 @@ function openCase(animate) {
   caseEl.hidden = false;
   stopGlide();
   gallery.scrollTop = 0; caseEl.scrollTop = 0; info.scrollTop = 0;
-  showPara("intro", false);
+  showPara(firstKey, false);
 
   const from = cardState();
   if (!animate || calm || !onScreen(from.box)) {
@@ -287,8 +287,9 @@ function closeCase(animate) {
 /* ---------- Text: one paragraph at a time on desktop,
    swapped in line by line as the images it talks about come up ---------- */
 const body = caseEl.querySelector(".case-body");
-const paras = [...body.querySelectorAll("p[data-p]")];
+const paras = [...body.querySelectorAll("[data-p]")];   // a paragraph, or a subtitle with its paragraph
 const rows = [...gallery.querySelectorAll(".row[data-p]")];
+const firstKey = rows[0].dataset.p;
 let splits = [], splitW = 0, current = null, swapTl = null;
 
 function split() {
@@ -298,7 +299,7 @@ function split() {
   unsplit();
   splitW = w;
   splits = paras.map(p => {
-    const s = SplitText.create(p, { type: "lines", mask: "lines", linesClass: "case-line", aria: "none" });
+    const s = SplitText.create(p.children.length ? [...p.children] : p, { type: "lines", mask: "lines", linesClass: "case-line", aria: "none" });
     s.masks && s.masks.forEach(m => m.classList.add("case-line-mask"));
     return s;
   });
@@ -357,12 +358,18 @@ gallery.addEventListener("scroll", () => {
   showPara(key, true);
 }, { passive: true });
 
+// Opened from a direct link, the text may be split before its font arrives: split it again
+document.fonts.ready.then(() => {
+  if (!isOpen || isPhone() || !splits.length) return;
+  const key = current; current = null; unsplit(); showPara(key || firstKey, false);
+});
+
 let lastW = innerWidth;
 addEventListener("resize", () => {
   if (innerWidth === lastW) return;
   lastW = innerWidth;
   if (!isOpen) { unsplit(); return; }
-  const key = current; current = null; unsplit(); arrange(); showPara(key || "intro", false);
+  const key = current; current = null; unsplit(); arrange(); showPara(key || firstKey, false);
 });
 
 /* ---------- Routing: the case's #hash opens it, leaving it closes ---------- */

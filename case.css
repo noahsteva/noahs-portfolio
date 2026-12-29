@@ -58,8 +58,10 @@ html.case-open{overflow:hidden}   /* html only: hiding body overflow too would b
 /* Phone only: a paragraph in front of the image it talks about (case.js) */
 .case-beat{margin:var(--l) 0;font-size:16px;line-height:1.35;color:var(--ink)}
 /* Desktop: the paragraphs share one spot and take turns */
-.case-body p{grid-area:1 / 1}
-.case-body p:not(.is-on){visibility:hidden}
+.case-body>*{grid-area:1 / 1}
+.case-body>:not(.is-on){visibility:hidden}
+/* Subtitle above a paragraph */
+.case-body h3,.case-beat h3{margin:0 0 var(--xs);font:300 24px/1.15 var(--header);color:#000}   /* H4 */
 .case-line-mask{overflow:clip;overflow-clip-margin:2px}
 .case-meta{margin:0;display:flex;flex-direction:column}
 .case-meta>div{display:grid;grid-template-columns:52px 1fr;gap:var(--m);padding:var(--m) 0;border-top:1px solid var(--ink)}
@@ -91,6 +93,7 @@ html.case-open .nav{opacity:1!important;transform:none!important;pointer-events:
   .case-body{display:none}               /* its text moves in between the images */
   .case-title h2{font-size:24px}
   .case-lede{font-size:16px}
+  .case-beat h3{font-size:18px}
 }
 
 @media (prefers-reduced-motion:reduce){
@@ -107,4 +110,7 @@ html.case-open .nav{opacity:1!important;transform:none!important;pointer-events:
   .case-meta dt{font-size:15px;line-height:22px}
   .tag{padding:2px var(--s)}
   .credits{gap:0!important;line-height:19px}
+}
+@media (min-width:768px) and (max-height:640px){
+  .case-meta>div{padding:3px 0}
 }

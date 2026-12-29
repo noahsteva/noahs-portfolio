@@ -46,7 +46,6 @@ ul{padding:0;list-style:none}
 .nav-links sup{font-size:10.32px;vertical-align:top;position:relative;top:-1px;margin-left:1px}
 .nav-right{display:flex;align-items:flex-end;gap:var(--s)}
 .status{display:flex;align-items:center;gap:var(--s);border-radius:var(--radius);padding:var(--s) var(--l);font-size:14px;line-height:16px}
-.status i{width:12px;height:12px;border-radius:50%;background:var(--green)}
 .btn{position:relative;isolation:isolate;display:flex;align-items:center;gap:var(--m);background-color:var(--green);color:var(--bg);border-radius:var(--2xl);padding:var(--s) var(--l);font-size:16px;line-height:18px;
   transition:background-color 300ms var(--ease)}
 .btn svg{transition:transform 300ms var(--ease)}
