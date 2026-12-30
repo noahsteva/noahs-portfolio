@@ -5,24 +5,7 @@ const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const DPR = () => Math.min(2, window.devicePixelRatio || 1);
 
 /* =========================================================
-   1. Nav: fade up on scroll down, fade in and down on scroll up
-   ========================================================= */
-{
-  const nav = document.getElementById("nav");
-  let lastY = scrollY, ticking = false;
-  const update = () => {
-    const y = scrollY, dy = y - lastY;
-    if (y < 8) nav.classList.remove("is-hidden");
-    else if (dy > 4) nav.classList.add("is-hidden");
-    else if (dy < -4) nav.classList.remove("is-hidden");
-    if (Math.abs(dy) > 4 || y < 8) lastY = y;
-    ticking = false;
-  };
-  addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
-}
-
-/* =========================================================
-   2. Spinning head: crayon GIF on top, photo revealed under the cursor
+   1. Spinning head: crayon GIF on top, photo revealed under the cursor
       Both are 26 frames at 40ms, drawn from one clock so they stay in sync.
    ========================================================= */
 {
@@ -129,7 +112,7 @@ const DPR = () => Math.min(2, window.devicePixelRatio || 1);
 }
 
 /* =========================================================
-   3. Pastel trail: soft round grainy brush along the mouse path.
+   2. Pastel trail: soft round grainy brush along the mouse path.
       Each new mouse movement picks the next of five greens.
    ========================================================= */
 if (!calm) {
@@ -282,7 +265,7 @@ if (!calm) {
 }
 
 /* =========================================================
-   4. Scroll: intro masks up line by line, hint goes,
+   3. Scroll: intro masks up line by line, hint goes,
       projects rise from the bottom. Head and links stay put.
    ========================================================= */
 {
@@ -327,8 +310,6 @@ if (!calm) {
       ScrollTrigger.update();
       tl.progress(1);
       document.getElementById("cards").classList.add("is-live");
-      // that jump counts as a scroll down; keep the nav showing anyway
-      requestAnimationFrame(() => requestAnimationFrame(() => document.getElementById("nav").classList.remove("is-hidden")));
     };
     build();
     let rt = 0;

@@ -35,10 +35,8 @@ h1,h2,p,ul{margin:0}
 ul{padding:0;list-style:none}
 
 /* ---------- Nav ---------- */
-.nav{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:var(--m);
-  transition:opacity 250ms var(--ease),transform 250ms var(--ease)}
-.nav.is-hidden{opacity:0;transform:translateY(-16px);pointer-events:none}
-.nav.is-hidden:has(:focus-visible){opacity:1;transform:none;pointer-events:auto}
+.nav{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:var(--m);pointer-events:none}
+.nav>*{pointer-events:auto}
 .nav-pill{display:flex;align-items:center;gap:85px;background:var(--ink);color:var(--bg);border-radius:var(--radius);padding:var(--s) var(--l)}
 .logo{display:block;line-height:0}
 .logo img{width:81.77px;height:18px;display:block}
@@ -113,7 +111,7 @@ ul{padding:0;list-style:none}
 
 /* ---------- Project cards ---------- */
 .cards{position:absolute;inset:0;z-index:5;pointer-events:none}
-.card{position:absolute;left:calc(var(--x) * 1%);top:calc(var(--y) * 1svh);width:var(--card-w);will-change:transform;transform:translateY(110svh)}
+.card{position:absolute;left:calc(var(--x) * 1%);top:max(var(--y) * 1svh,80px);width:var(--card-w);will-change:transform;transform:translateY(110svh)}
 .card:hover,.card:focus-within,.card.is-open{z-index:2}
 .bob{animation:bob 6s ease-in-out infinite;animation-delay:var(--bob)}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
@@ -209,5 +207,5 @@ ul{padding:0;list-style:none}
 @media (prefers-reduced-motion:reduce){
   .bob{animation:none}
   .hint-arrow path{animation:none;stroke-dashoffset:0}
-  .nav,.card-link,.card-media img,.card-info,.card-info-inner{transition-duration:1ms!important}
+  .card-link,.card-media img,.card-info,.card-info-inner{transition-duration:1ms!important}
 }

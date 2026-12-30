@@ -59,7 +59,6 @@ function go(to, animate) {
   const from = current;
   current = to;
   if (tl) tl.progress(1).kill();
-  document.getElementById("nav").classList.remove("is-hidden");   // home may have hidden it on scroll
   reveal(to);
   setOpen(to === "home" ? from : to);                 // keep the page lock on until home is back
   dispatchEvent(new CustomEvent("folio:pageenter", { detail: to }));
