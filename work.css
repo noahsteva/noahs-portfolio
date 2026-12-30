@@ -1,5 +1,5 @@
 /* =========================================================
-   Work page (Figma "Work" 2625:200): the three case study cards.
+   Work page (Figma "Work" 2625:200): the case study cards.
    Fixed layer that slides in from the left as home slides off right.
    ========================================================= */
 html.page-open{overflow:hidden}          /* html only for scrolling (body scroll would break the sticky home stage) */
@@ -8,7 +8,12 @@ html.page-open body{overflow-x:clip}     /* clip, not hidden: keeps home sliding
 .work{position:fixed;inset:0;z-index:30;background:none}
 .work[hidden]{display:none}
 .work-inner{min-height:100%;display:flex;flex-direction:column;justify-content:center;padding:72px var(--2xl)}
-.work-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s);align-items:start}
+.work-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s);align-items:start}
+@media (max-width:1199px){
+  .wcard .card-title{flex-wrap:wrap}
+  .work{overflow-y:auto}
+}
+@media (max-width:1199px) and (orientation:portrait){.work-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 /* Cards: always open, they bob, and lift a little on hover */
 .wcard .card-link{pointer-events:auto;width:100%;translate:none;padding:12px;
@@ -43,7 +48,7 @@ html.page-open body{overflow-x:clip}     /* clip, not hidden: keeps home sliding
 @media (orientation:landscape) and (max-height:500px){
   .work{overflow-y:auto;overscroll-behavior:contain}
   .work-inner{justify-content:flex-start;padding:72px var(--l) var(--l);gap:var(--l)}
-  .work-cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .work-cards{grid-template-columns:repeat(4,minmax(0,1fr))}
   .wcard .card-title{flex-wrap:wrap}
   .work-bottom{position:static}
 }

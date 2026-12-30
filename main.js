@@ -247,7 +247,7 @@ if (!calm) {
       if (e.target.closest(".card-view")) return;           // the button: the link simply opens
       e.preventDefault();
       const now = performance.now();
-      if (lastCard === card && now - lastTap < 350) {
+      if (link.href && lastCard === card && now - lastTap < 350) {
         location.href = link.href;
         card.classList.add("is-open");
         lastTap = 0; return;

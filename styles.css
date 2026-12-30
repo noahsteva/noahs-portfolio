@@ -127,12 +127,17 @@ ul{padding:0;list-style:none}
 .card-info{display:grid;grid-template-rows:0fr;transition:grid-template-rows 380ms var(--ease-out)}
 .card-info-inner{overflow:hidden;min-height:0;display:flex;flex-direction:column;gap:var(--s);
   opacity:0;transform:translateY(6px);transition:opacity 220ms var(--ease),transform 300ms var(--ease-out)}
-.card-title{display:flex;justify-content:space-between;align-items:baseline;padding-top:var(--s);white-space:nowrap}
+.card-title{display:flex;justify-content:space-between;align-items:baseline;column-gap:var(--s);padding-top:var(--s);white-space:nowrap}
 .card-title h2{font:400 18px/1.15 var(--sub);color:var(--ink)}
 .card-title span{font-size:16px;color:var(--muted-text)}
 .card-info p{font-size:14px;line-height:1.3;color:var(--ink)}
 .tags{display:flex;flex-wrap:wrap;gap:var(--xs)}
 .tags li{background:var(--bg);color:var(--blue);border-radius:var(--2xl);padding:var(--xs) var(--s);font-size:12px;line-height:14px}
+
+/* A preview of a case study that isn't out yet: same hover, nothing to open */
+.card-link.is-soon{cursor:default}
+.card-media{position:relative}
+.card-soon{position:absolute;top:var(--s);left:var(--s);background:var(--bg);color:var(--ink);border-radius:var(--2xl);padding:var(--xs) var(--s);font-size:12px;line-height:14px}
 
 /* Phones: a button in place of the tags */
 .card-view{display:none;align-self:flex-start;background:var(--green);color:var(--bg);border-radius:var(--2xl);padding:var(--s) var(--l);font-size:14px;line-height:16px;white-space:nowrap}
@@ -154,6 +159,12 @@ ul{padding:0;list-style:none}
 @media (hover:none){.card:hover .card-link{--pad:0px;transform:none;box-shadow:none}.card:hover .card-info{grid-template-rows:0fr}.card:hover .card-info-inner{opacity:0}.card:hover .card-media img{transform:none}.cards:has(.card:hover) .card:not(:hover){opacity:1}
  .card.is-open .card-link{--pad:12px;transform:translateY(-4px);box-shadow:0 18px 40px rgba(34,34,34,.16)}.card.is-open .card-info{grid-template-rows:1fr}.card.is-open .card-info-inner{opacity:1;transform:none}.card.is-open .card-media img{transform:scale(1.04)}.cards:has(.card.is-open) .card:not(.is-open){opacity:.7}}
 
+/* ---------- Short desktop windows: raise the left cards so the lower one still fits when it opens ---------- */
+@media (min-width:768px) and (max-height:660px){
+  .card:nth-child(2){top:max(20svh,80px)}
+  .card:nth-child(4){top:max(47svh,80px + 27svh)}
+}
+
 /* ---------- Narrow desktop windows: stack the hint above the links so they never collide ---------- */
 @media (max-width:959px){
   .bottom{flex-direction:column;align-items:flex-start;gap:var(--xl)}
@@ -163,8 +174,8 @@ ul{padding:0;list-style:none}
 
 /* ---------- Phone (below 768px) ---------- */
 @media (max-width:767px){
-  /* --u: one pixel of the 375px design; it shrinks when the window is too short for three stacked cards */
-  :root{--u:min(100vw / 375,(46svh - 60px) / 201);--card-w:calc(240 * var(--u));--card-h:calc(138 * var(--u))}
+  /* --u: one pixel of the 375px design; it shrinks when the window is too short for four stacked cards */
+  :root{--u:min(100vw / 375,(46svh - 60px) / 267);--card-w:calc(240 * var(--u));--card-h:calc(138 * var(--u))}
   .nav-pill{flex:1;justify-content:space-between;gap:var(--l)}
   .logo img{width:72.68px;height:16px}
   .nav-links{font-size:14px;line-height:16px}
@@ -177,9 +188,10 @@ ul{padding:0;list-style:none}
   .bottom{left:var(--l);right:var(--l);bottom:var(--m)}
   .card-title h2{font-size:16px}
   /* cards stacked as a group centred above the links, overlapping by ~6px */
-  .card:nth-child(1){left:calc(50vw - 167.5 * var(--u));top:calc(46svh - 201 * var(--u))}
-  .card:nth-child(2){left:calc(50vw - 71.5 * var(--u));top:calc(46svh - 69 * var(--u))}
-  .card:nth-child(3){left:calc(50vw - 167.5 * var(--u));top:calc(46svh + 63 * var(--u))}
+  .card:nth-child(1){left:calc(50vw - 167.5 * var(--u));top:calc(46svh - 267 * var(--u))}
+  .card:nth-child(2){left:calc(50vw - 71.5 * var(--u));top:calc(46svh - 135 * var(--u))}
+  .card:nth-child(3){left:calc(50vw - 167.5 * var(--u));top:calc(46svh - 3 * var(--u))}
+  .card:nth-child(4){left:calc(50vw - 71.5 * var(--u));top:calc(46svh + 129 * var(--u))}
 }
 /* the intro takes three lines here instead of two */
 @media (max-width:439px){.head{--head-min:153px}}
@@ -187,20 +199,23 @@ ul{padding:0;list-style:none}
 /* ---------- Very small phones: keep the intro and the head apart ---------- */
 @media (max-width:359px){
   .intro{font-size:22px}
+  .card:nth-child(4).is-open .card-link{transform:translateY(-14px)}
   .nav-links{gap:var(--l)}
 }
 
 /* ---------- Phones held sideways: intro on the left, head on the right, cards in a row ---------- */
 @media (orientation:landscape) and (max-height:500px){
-  :root{--card-w:25vw;--card-h:14.3vw}
+  :root{--card-w:21vw;--card-h:12vw}
   .intro{top:80px;left:var(--2xl);translate:none;width:44vw;text-align:left;font-size:clamp(20px,4vw,28px);line-height:1.12}
   .head{--head-size:min(100svh - 64px,46vw);top:calc(50svh + 24px);left:auto;right:4vw;translate:0 -50%}
   .bottom{left:var(--2xl);right:auto;bottom:var(--l);flex-direction:column;align-items:flex-start;gap:var(--m)}
   .bottom .hint{position:static;translate:none;order:-1;align-self:auto;flex-direction:row}
   .bottom .hint-arrow{width:14px;height:28px}
-  .card:nth-child(1){left:7vw;top:20svh}
-  .card:nth-child(2){left:37.5vw;top:26svh}
-  .card:nth-child(3){left:68vw;top:20svh}
+  .card:nth-child(1){left:4vw;top:20svh}
+  .card:nth-child(2){left:27.7vw;top:22svh}
+  .card:nth-child(3){left:51.3vw;top:20svh}
+  .card:nth-child(4){left:75vw;top:22svh}
+  .card-title{flex-wrap:wrap}
 }
 
 /* ---------- Reduced motion ---------- */
